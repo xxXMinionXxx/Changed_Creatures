@@ -1,13 +1,18 @@
 package net.hhdsj.changed_creatures.util;
 
+import net.ltxprogrammer.changed.init.ChangedRegistry;
+import net.ltxprogrammer.changed.init.ChangedTags;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 public class DNAUtil {
@@ -20,7 +25,7 @@ public class DNAUtil {
     public  static final List<String> DNA_PAIRS = List.of("A-T", "T-A", "C-G", "G-C");
 
     public static List<String> generateRandomDna(RandomSource random, float fillRatio) {
-        float ratio = net.minecraft.util.Mth.clamp(fillRatio, 0f, 1f);
+        float ratio = Mth.clamp(fillRatio, 0f, 1f);
         List<String> result = new ArrayList<>(DNA_SLOT_COUNT);
         for (int i = 0; i < DNA_SLOT_COUNT; i++) {
             if (random.nextFloat() < ratio) {
@@ -173,5 +178,22 @@ public class DNAUtil {
         } else {
             tag.putString(NBT_FORM_VARIANT, variantId);
         }
+    }
+
+    public static void setVariantTest(ItemStack stack,RandomSource random) {
+        CompoundTag tag = stack.getOrCreateTag();
+        try {
+            var variants = ChangedRegistry.TRANSFUR_VARIANT.get()
+                    .getValues().stream()
+                    .filter(v -> !v.getFormId().equals(ResourceLocation.tryParse("changed:form_special")))
+                    .filter(v -> !v.is(ChangedTags.TransfurVariants.TEMPORARY_ONLY))
+                    .sorted(Comparator.comparing(v -> v.getFormId().toString()))
+                    .toList();
+                String variantId = variants.get(random.nextInt(0,variants.size()-1)).getFormId().toString();
+                tag.putString(NBT_FORM_VARIANT, variantId);
+        } catch (Exception ignored) {}
+    }
+    public static boolean hasVariant(ItemStack stack) {
+        return getVariantId(stack) != null;
     }
 }

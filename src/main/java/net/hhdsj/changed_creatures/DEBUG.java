@@ -1,19 +1,17 @@
 package net.hhdsj.changed_creatures;
 
-import net.hhdsj.changed_creatures.init.ChangedCreatureModBlocks;
+import net.hhdsj.changed_creatures.init.ChangedCreatureModItems;
+import net.hhdsj.changed_creatures.util.DNAUtil;
 import net.hhdsj.changed_creatures.util.PlayerDataGetHelper;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientChatEvent;
 import net.minecraftforge.client.event.ClientChatReceivedEvent;
 import net.minecraftforge.event.ServerChatEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.items.ItemHandlerHelper;
 
 @Mod.EventBusSubscriber(modid = ChangedCreature.MODID, value = Dist.CLIENT)
 public class DEBUG {
@@ -84,10 +82,16 @@ public class DEBUG {
             PlayerDataGetHelper.SetPlayerCanGliding(player, !PlayerDataGetHelper.GetPlayerCanGliding(player));
             System.out.println("[Server] CanGliding = " + PlayerDataGetHelper.GetPlayerCanGliding(player));
         }
+
     }
 
     private static void doSomethingOnce(ServerPlayer player) {
-        Level level = player.level();
+        ItemStack stackToGive = new ItemStack(ChangedCreatureModItems.LATEX_BASE_ITEM.get(), 1);
+        DNAUtil.saveDnaPairs(stackToGive,DNAUtil.generateRandomDna(player.level().getRandom(),0.5f));
+        DNAUtil.setVariantTest(stackToGive,player.level().getRandom());
+        ItemHandlerHelper.giveItemToPlayer(player, stackToGive);
+
+        /*Level level = player.level();
         BlockPos centerPos = player.blockPosition();
         int centerY = centerPos.getY();
         boolean succeeded = false;
@@ -115,6 +119,6 @@ public class DEBUG {
                     ParticleTypes.SNOWFLAKE,
                     player.getX(), player.getY() + 0.5, player.getZ(),
                     200, 5, 0.5, 5, 0.1);
-        }
+        }*/
     }
 }

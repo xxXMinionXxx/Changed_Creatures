@@ -36,6 +36,28 @@ public class ClientSetupHandler {
             }
             return 0xFFFFFFFF;
         }, ChangedCreatureModItems.LATEX_FILLED_ALL_MUG_ITEM.get());
+
+        event.register((stack, tintIndex) -> {
+            if (tintIndex == 0) {
+                return 0xFFFFFFFF;
+            }
+            if (tintIndex == 1) {
+                CompoundTag tag = stack.getTag();
+                if (tag != null && tag.contains("form_variant")) {
+                    String variantId = tag.getString("form_variant");
+                    if (!variantId.isEmpty()) {
+                        int color = ColorUtil.getChangedModColor(variantId);
+                        if (color != -1) {
+                            return color;
+                        }
+                    }else{
+                        return 0x00FFFFFF;
+                    }
+                }
+                return 0xFFFFFFFF;
+            }
+            return 0xFFFFFFFF;
+        }, ChangedCreatureModItems.LATEX_BASE_ITEM.get());
     }
 
     @SubscribeEvent

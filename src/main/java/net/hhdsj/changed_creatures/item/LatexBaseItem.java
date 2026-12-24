@@ -1,5 +1,6 @@
 package net.hhdsj.changed_creatures.item;
 
+import net.hhdsj.changed_creatures.util.DNAUtil;
 import net.ltxprogrammer.changed.entity.variant.TransfurVariant;
 import net.ltxprogrammer.changed.init.ChangedRegistry;
 import net.minecraft.nbt.CompoundTag;
@@ -44,6 +45,10 @@ public class LatexBaseItem extends Item {
         if (variantDescId != null) {
             list.add(Component.translatable("item.changed_creatures.latex_mug.show4",
                     Component.translatable(variantDescId)));
+            for (int i=0;i<DNAUtil.loadDnaPairs(itemstack).size();i++) {
+                list.add(Component.nullToEmpty("DNA序列" + i + ": " + DNAUtil.loadDnaPairs(itemstack).get(i)));
+            }
+
         } else {
             list.add(Component.translatable("item.changed_creatures.latex_mug.show3"));
         }

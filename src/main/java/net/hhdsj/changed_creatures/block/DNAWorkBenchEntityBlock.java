@@ -26,8 +26,6 @@ import net.minecraftforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Objects;
-
 public class DNAWorkBenchEntityBlock extends BlockEntity implements MenuProvider {
     private int workTime = 0;
     private int maxWorkTime = 3200;
@@ -37,7 +35,7 @@ public class DNAWorkBenchEntityBlock extends BlockEntity implements MenuProvider
     public void setWorkTime(int t) { this.workTime = t; }
     public void setMaxWorkTime(int t) { this.maxWorkTime = t; }
 
-    private final ItemStackHandler itemHandler = new ItemStackHandler(3) {
+    private final ItemStackHandler itemHandler = new ItemStackHandler(4) {
         @Override
         protected void onContentsChanged(int slot) {
             setChanged();
@@ -45,7 +43,7 @@ public class DNAWorkBenchEntityBlock extends BlockEntity implements MenuProvider
 
         @Override
         public boolean isItemValid(int slot, @NotNull ItemStack stack) {
-            if (slot == 2) return false;
+            if (slot == 2 || slot == 3)  return false;
             return super.isItemValid(slot, stack);
         }
     };
@@ -57,36 +55,83 @@ public class DNAWorkBenchEntityBlock extends BlockEntity implements MenuProvider
     }
     public static void tick(Level level, BlockPos pos, BlockState state, DNAWorkBenchEntityBlock be) {
         if (level.isClientSide) return;
-        ItemStack input0 = be.getItemHandler().getStackInSlot(0);
-        ItemStack input1 = be.getItemHandler().getStackInSlot(1);
-        ItemStack output = be.getItemHandler().getStackInSlot(2);
-        if (!output.isEmpty()) return;
-        if (be.workTime >= be.maxWorkTime) {
-            if (!input0.isEmpty() && input0.getItem() == ChangedCreatureModItems.LATEX_BASE_ITEM.get()) {
-                if (!input1.isEmpty() && input1.getItem() == ChangedCreatureModItems.LATEX_BASE_ITEM.get()) {
-                    if (!Objects.requireNonNull(DNAUtil.getVariantId(input0)).isEmpty() &&
-                            Objects.equals(DNAUtil.getVariantId(input0), DNAUtil.getVariantId(input1))) {
-                        ItemStack dna_base = new ItemStack(ChangedCreatureModItems.LATEX_BASE_ITEM.get());
-                        DNAUtil.inheritDnaPairs(input0, input1, dna_base, level.getRandom());
-                        System.out.println(DNAUtil.loadDnaPairs(dna_base));
-                        DNAUtil.setVariant(dna_base,DNAUtil.getVariantId(input0));
-                        be.getItemHandler().setStackInSlot(2, dna_base);
-                        DNAUtil.cleanEmptyDna(input0);
-                        DNAUtil.cleanEmptyDna(input1);
-                        be.getItemHandler().setStackInSlot(0, input0);
-                        be.getItemHandler().setStackInSlot(1, input1);
-                    }
-                } else {
-                    return;
-                }
+
+        ItemStackHandler handler = be.getItemHandler();
+        ItemStack input0 = handler.getStackInSlot(0);
+        ItemStack input1 = handler.getStackInSlot(1);
+        ItemStack output0 = handler.getStackInSlot(2);
+        ItemStack output1 = handler.getStackInSlot(3);
+
+        if (!output0.isEmpty()) {
+            be.workTime = 0;
+            return;
+        }
+
+        ItemStack byproduct = new ItemStack(ChangedCreatureModItems.LATEX_BASE_ITEM.get());
+        int capacity = DNAUtil.hasVariant(byproduct) ? 4 : 16;
+
+        // 副产物槽
+        if (!output1.isEmpty()) {
+            if (!ItemStack.isSameItemSameTags(output1, byproduct)) {
+                be.workTime = 0;
+                return;
+            }
+            if (output1.getCount() >= capacity) {
+                be.workTime = 0;
+                return;
             }
         }
-        if (be.workTime < be.maxWorkTime) {
-            be.workTime += 200;
-            be.setChanged();
-        }else{
+
+        // 输入合法性
+        if (!isValidPair(input0, input1)) {
             be.workTime = 0;
+            return;
         }
+
+        // 进度推进
+        if (be.workTime < be.maxWorkTime) {
+            be.workTime += 100;
+            be.setChanged();
+            return;
+        }
+
+        // 合成
+        String variant = DNAUtil.getVariantId(input0);
+
+        ItemStack child = new ItemStack(ChangedCreatureModItems.LATEX_BASE_ITEM.get());
+        DNAUtil.inheritDnaPairs(input0, input1, child, level.getRandom());
+        DNAUtil.setVariant(child, variant);
+        System.out.println(DNAUtil.loadDnaPairs(child));
+        handler.setStackInSlot(2, child);
+
+        if (output1.isEmpty()) {
+            handler.setStackInSlot(3, byproduct);
+        }
+        ItemStack remainder = handler.insertItem(3, byproduct, false);
+        if (be.workTime >= be.maxWorkTime) {
+            System.out.println("craft attempt: in0=" + input0 + " in1=" + input1
+                    + " out1=" + output1 + " valid=" + isValidPair(input0, input1));
+        }
+        if (!remainder.isEmpty()) {
+            handler.setStackInSlot(2, ItemStack.EMPTY);
+            be.workTime = 0;
+            return;
+        }
+
+        handler.extractItem(0, 1, false);
+        handler.extractItem(1, 1, false);
+
+        be.workTime = 0;
+        be.setChanged();
+    }
+
+    private static boolean isValidPair(ItemStack a, ItemStack b) {
+        if (a.isEmpty() || b.isEmpty()) return false;
+        if (a.getItem() != ChangedCreatureModItems.LATEX_BASE_ITEM.get()) return false;
+        if (b.getItem() != ChangedCreatureModItems.LATEX_BASE_ITEM.get()) return false;
+        String va = DNAUtil.getVariantId(a);
+        String vb = DNAUtil.getVariantId(b);
+        return va != null && !va.isEmpty() && va.equals(vb);
     }
 
     @Override
