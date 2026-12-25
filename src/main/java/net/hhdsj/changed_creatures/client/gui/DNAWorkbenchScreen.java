@@ -17,9 +17,9 @@ public class DNAWorkbenchScreen extends AbstractContainerScreen<DNAWorkbenchMenu
             ChangedCreature.CCRL("textures/gui/dna_workbench.png");
 
     // 进度条在 GUI 面板内的相对坐标
-    private static final int BAR_X = 116;
+    private static final int BAR_X = 120;
     private static final int BAR_Y = 32;
-    private static final int BAR_W = 60;
+    private static final int BAR_W = 50;
     private static final int BAR_H = 8;
 
     private final Level world;

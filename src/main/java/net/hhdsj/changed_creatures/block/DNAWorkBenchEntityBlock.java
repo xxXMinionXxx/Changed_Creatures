@@ -43,7 +43,7 @@ public class DNAWorkBenchEntityBlock extends BlockEntity implements MenuProvider
 
         @Override
         public boolean isItemValid(int slot, @NotNull ItemStack stack) {
-            if (slot == 2 || slot == 3)  return false;
+            if (slot == 2)  return false;
             return super.isItemValid(slot, stack);
         }
     };
@@ -103,15 +103,12 @@ public class DNAWorkBenchEntityBlock extends BlockEntity implements MenuProvider
         DNAUtil.setVariant(child, variant);
         System.out.println(DNAUtil.loadDnaPairs(child));
         handler.setStackInSlot(2, child);
-
-        if (output1.isEmpty()) {
-            handler.setStackInSlot(3, byproduct);
-        }
         ItemStack remainder = handler.insertItem(3, byproduct, false);
         if (be.workTime >= be.maxWorkTime) {
             System.out.println("craft attempt: in0=" + input0 + " in1=" + input1
                     + " out1=" + output1 + " valid=" + isValidPair(input0, input1));
         }
+        System.out.println("Remainder:" + remainder.isEmpty());
         if (!remainder.isEmpty()) {
             handler.setStackInSlot(2, ItemStack.EMPTY);
             be.workTime = 0;

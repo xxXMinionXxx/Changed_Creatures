@@ -43,23 +43,20 @@ public class ClientSetupHandler {
             }
             if (tintIndex == 1) {
                 CompoundTag tag = stack.getTag();
-                if (tag != null && tag.contains("form_variant")) {
+                if (tag != null) {
                     String variantId = tag.getString("form_variant");
                     if (!variantId.isEmpty()) {
                         int color = ColorUtil.getChangedModColor(variantId);
                         if (color != -1) {
                             return color;
                         }
-                    }else{
-                        return 0x00FFFFFF;
                     }
                 }
-                return 0xFFFFFFFF;
+                return 0x00FFFFFF;
             }
             return 0xFFFFFFFF;
         }, ChangedCreatureModItems.LATEX_BASE_ITEM.get());
     }
-
     @SubscribeEvent
     public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
         event.register((state, level, pos, tintIndex) -> {
