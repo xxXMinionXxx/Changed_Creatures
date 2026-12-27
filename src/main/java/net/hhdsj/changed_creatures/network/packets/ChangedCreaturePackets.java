@@ -49,7 +49,8 @@ public class ChangedCreaturePackets {
         addNetworkMessage(RequestAbilitySyncPacket.class, RequestAbilitySyncPacket::new);
         addNetworkMessage(VariantAbilitySyncPacket.class, VariantAbilitySyncPacket::new);
         addNetworkMessage(PlayerVariablesSyncMessage.class, PlayerVariablesSyncMessage::new);
-            addNetworkMessage(AppearanceSettingsMessage.class, AppearanceSettingsMessage::new);
+        addNetworkMessage(AppearanceSettingsMessage.class, AppearanceSettingsMessage::new);
+        addNetworkMessage(EntityDnaSyncPacket.class, EntityDnaSyncPacket::new);
     }
 
     private <T> BiConsumer<T, FriendlyByteBuf> wrapEncoder(

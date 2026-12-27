@@ -1,5 +1,6 @@
 package net.hhdsj.changed_creatures.util;
 
+import net.hhdsj.changed_creatures.ChangedCreature;
 import net.ltxprogrammer.changed.init.ChangedRegistry;
 import net.ltxprogrammer.changed.init.ChangedTags;
 import net.minecraft.nbt.CompoundTag;
@@ -24,6 +25,12 @@ public class DNAUtil {
     private static final String DNA_KEY_PREFIX = "pair_";
     public  static final List<String> DNA_PAIRS = List.of("A-T", "T-A", "C-G", "G-C");
 
+    public static String getNbtFormDnaPairs(){
+        return NBT_FORM_DNA_PAIRS;
+    }
+    public static ResourceLocation getResourceLocation(){
+        return ChangedCreature.CCRL(NBT_FORM_DNA_PAIRS);
+    }
     public static List<String> generateRandomDna(RandomSource random, float fillRatio) {
         float ratio = Mth.clamp(fillRatio, 0f, 1f);
         List<String> result = new ArrayList<>(DNA_SLOT_COUNT);
@@ -127,6 +134,16 @@ public class DNAUtil {
         cleanEmptyDna(stack);
     }
 
+    public static void saveEmptyDnaPairs(ItemStack stack) {
+        CompoundTag root = stack.getOrCreateTag();
+        CompoundTag dna  = new CompoundTag();
+        for (int i = 0; i < DNA_SLOT_COUNT; i++) {
+            dna.putString(DNA_KEY_PREFIX + i, "");
+        }
+        root.put(NBT_FORM_DNA_PAIRS, dna);
+        cleanEmptyDna(stack);
+    }
+
     // 整段读取
     public static List<String> loadDnaPairs(ItemStack stack) {
         List<String> result = new ArrayList<>(Collections.nCopies(DNA_SLOT_COUNT, ""));
@@ -195,5 +212,26 @@ public class DNAUtil {
     }
     public static boolean hasVariant(ItemStack stack) {
         return getVariantId(stack) != null;
+    }
+
+    public static boolean hasDnaPairs(ItemStack stack) {
+        CompoundTag root = stack.getTag();
+        if (root == null) return false;
+        if (!root.contains(NBT_FORM_DNA_PAIRS, Tag.TAG_COMPOUND)) return false;
+        CompoundTag dna = root.getCompound(NBT_FORM_DNA_PAIRS);
+
+        int filledCount = 0;
+        for (int i = 0; i < DNA_SLOT_COUNT; i++) {
+            String key = DNA_KEY_PREFIX + i;
+            if (dna.contains(key, Tag.TAG_STRING) && !dna.getString(key).isEmpty()) {
+                filledCount++;
+            }
+        }
+        return filledCount >= 1;
+    }
+
+    public static void fastCleanData(ItemStack stack){
+        setVariant(stack,"");
+        cleanEmptyDna(stack);
     }
 }

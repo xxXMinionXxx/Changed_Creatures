@@ -53,7 +53,8 @@ public class PlayerMixin {
                 || player.onGround()
                 || player.isInWater()
                 || player.isFallFlying()
-                || player.hasEffect(MobEffects.LEVITATION)) {
+                || player.hasEffect(MobEffects.LEVITATION)
+                || !PlayerDataGetHelper.get(player).Wings_Visible) {
             return;
         }
         player.startFallFlying();

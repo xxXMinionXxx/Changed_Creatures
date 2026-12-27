@@ -1,6 +1,8 @@
 package net.hhdsj.changed_creatures.item;
 
 import net.hhdsj.changed_creatures.init.ChangedCreatureModItems;
+import net.hhdsj.changed_creatures.util.DNAUtil;
+import net.hhdsj.changed_creatures.util.EntityDataHelper;
 import net.ltxprogrammer.changed.entity.TransfurCause;
 import net.ltxprogrammer.changed.entity.ai.ImmediateTransfurDecision;
 import net.ltxprogrammer.changed.entity.variant.TransfurVariant;
@@ -230,7 +232,9 @@ public class LatexFilledAllMugItem extends FilledMug {
             }
             return InteractionResultHolder.fail(stack);
         }
-
+        if (DNAUtil.hasDnaPairs(stack)) {
+            EntityDataHelper.setDnasAndSync(player, DNAUtil.loadDnaPairs(stack));
+        }
         return super.use(level, player, hand);
     }
 }

@@ -2,6 +2,8 @@ package net.hhdsj.changed_creatures.event;
 
 import net.hhdsj.changed_creatures.ChangedCreature;
 import net.hhdsj.changed_creatures.init.ChangedCreatureModItems;
+import net.hhdsj.changed_creatures.util.DNAUtil;
+import net.hhdsj.changed_creatures.util.EntityDataHelper;
 import net.ltxprogrammer.changed.entity.variant.TransfurVariant;
 import net.ltxprogrammer.changed.init.ChangedBlocks;
 import net.minecraft.nbt.CompoundTag;
@@ -52,7 +54,7 @@ public class CheckLatexEntityHandler {
         CompoundTag beTag = tag.getCompound("BlockEntityTag");
         beTag.putString("TransfurVariantId", variantId);
         tag.put("BlockEntityTag", beTag);
-
+        DNAUtil.saveDnaPairs(filledMug,EntityDataHelper.getDnas(target));
         if (!player.getInventory().add(filledMug)) {
             player.drop(filledMug, false);
         }

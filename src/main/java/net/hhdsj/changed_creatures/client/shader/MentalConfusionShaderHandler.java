@@ -7,6 +7,7 @@ import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.hhdsj.changed_creatures.init.ChangedCreatureModShaders;
 import net.hhdsj.changed_creatures.network.data.ClientHypnotizeData;
+import net.minecraft.client.GraphicsStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.ShaderInstance;
@@ -31,7 +32,7 @@ public class MentalConfusionShaderHandler {
 
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
-        //if (mc.options.graphicsMode().get() == GraphicsStatus.FAST) return;
+        if (mc.options.graphicsMode().get() == GraphicsStatus.FAST) return;
 
         float finalIntensity = getEffectIntensity(mc);
         if (finalIntensity <= 0.001f) return;

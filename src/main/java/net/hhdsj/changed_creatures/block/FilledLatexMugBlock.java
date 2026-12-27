@@ -2,6 +2,7 @@ package net.hhdsj.changed_creatures.block;
 
 import net.hhdsj.changed_creatures.init.ChangedCreatureModItems;
 import net.hhdsj.changed_creatures.item.LatexFilledAllMugItem; // 引入物品类
+import net.hhdsj.changed_creatures.util.DNAUtil;
 import net.ltxprogrammer.changed.block.FilledMugBlock;
 import net.ltxprogrammer.changed.init.ChangedBlocks;
 import net.minecraft.core.BlockPos;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -43,6 +45,8 @@ public class FilledLatexMugBlock extends FilledMugBlock implements EntityBlock {
                         String variant = stack.getTag().getString("form_variant");
                         System.out.println("成功放置物品A: 已克隆tag到方块");
                         blockEntity.setTransfurVariant(variant);
+                        System.out.println("DNA Block : " + DNAUtil.loadDnaPairs(stack));
+                        blockEntity.setdnaPairs(DNAUtil.loadDnaPairs(stack));
                     }
                 }
             }
@@ -56,21 +60,32 @@ public class FilledLatexMugBlock extends FilledMugBlock implements EntityBlock {
         BlockEntity be = params.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         if (be instanceof ColoredBlockEntity coloredBe) {
             String variant = coloredBe.getTransfurVariant();
-
+            List<String> dnaPairs = coloredBe.getdnaPairs();
             if (variant != null && !variant.isEmpty()) {
                 drop = new ItemStack(ChangedCreatureModItems.LATEX_FILLED_ALL_MUG_ITEM.get());
-                CompoundTag tag = drop.getOrCreateTag();
-
-                tag.putString(LatexFilledAllMugItem.NBT_FORM_VARIANT, variant);
-                CompoundTag beTag = tag.getCompound("BlockEntityTag");
-                beTag.putString("TransfurVariantId", variant);
-                tag.put("BlockEntityTag", beTag);
-
+                final CompoundTag tag = getCompoundTag(drop, variant, dnaPairs);
                 System.out.println("已成功破坏方块,完成tag克隆 :" + tag);
+                System.out.println("DNA Block : " + dnaPairs);
             }
         }
 
         return List.of(drop);
+    }
+
+    private static @NotNull CompoundTag getCompoundTag(ItemStack drop, String variant, List<String> dnaPairs) {
+        CompoundTag tag = drop.getOrCreateTag();
+
+        tag.putString(LatexFilledAllMugItem.NBT_FORM_VARIANT, variant);
+        CompoundTag beTag = tag.getCompound("BlockEntityTag");
+        beTag.putString("TransfurVariantId", variant);
+        tag.put("BlockEntityTag", beTag);
+        CompoundTag dnaTag = new CompoundTag();
+        for (int i = 0; i < dnaPairs.size(); i++) {
+            String v = dnaPairs.get(i);
+            dnaTag.putString("pair_" + i, v == null ? "" : v);
+        }
+        tag.put(DNAUtil.getNbtFormDnaPairs(), dnaTag);
+        return tag;
     }
 
     @Nullable

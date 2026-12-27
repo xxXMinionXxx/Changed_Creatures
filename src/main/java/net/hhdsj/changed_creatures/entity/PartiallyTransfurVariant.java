@@ -81,6 +81,7 @@ public class PartiallyTransfurVariant {
         if (player.isCreative() || player.isSpectator()) return true;
         if (isPartiallyTransfurred(player)
             && !PlayerDataGetHelper.get(player).Human_Disguise_Enabled) return false;
+        if (!PlayerDataGetHelper.get(player).Wings_Visible) return false;
         if (PlayerDataGetHelper.GetPlayerCanFly(player)) return true;
         return false;
     }

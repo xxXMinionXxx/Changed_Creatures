@@ -20,12 +20,6 @@ public class LatexBaseItem extends Item {
 
     // ======== NBT 键 ========
     private static final String NBT_FORM_VARIANT   = "form_variant";
-    private static final String NBT_FORM_DNA_PAIRS = "form_dna_pairs";
-
-    // ======== DNA 14 键常量 ========
-    public  static final int    DNA_SLOT_COUNT = 14;
-    private static final String DNA_KEY_PREFIX = "pair_";
-    public  static final List<String> DNA_PAIRS = List.of("A-T", "T-A", "C-G", "G-C");
 
     public LatexBaseItem() {
         super(new Properties().rarity(Rarity.RARE));

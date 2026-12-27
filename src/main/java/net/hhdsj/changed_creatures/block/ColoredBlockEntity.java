@@ -2,9 +2,11 @@ package net.hhdsj.changed_creatures.block;
 
 import net.hhdsj.changed_creatures.init.ChangedCreatureBlockEntities;
 import net.hhdsj.changed_creatures.util.ColorUtil;
+import net.hhdsj.changed_creatures.util.DNAUtil;
 import net.ltxprogrammer.changed.entity.variant.TransfurVariant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.entity.LivingEntity;
@@ -14,12 +16,14 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ColoredBlockEntity extends BlockEntity {
     //这是一个BlockEntity类
     private int time = 0;
     private String transfurVariantId = "";
+    private List<String> dnaPairs;
     private int color = 0xFFFFFF;
 
     public ColoredBlockEntity(BlockPos pos, BlockState state) {
@@ -31,6 +35,15 @@ public class ColoredBlockEntity extends BlockEntity {
         super.saveAdditional(tag);
         tag.putInt("Color", color);
         tag.putString("TransfurVariantId", transfurVariantId);
+        if (dnaPairs == null) return;
+        if (dnaPairs.isEmpty()) return;
+        CompoundTag dnaTag = new CompoundTag();
+        for (int i = 0; i < dnaPairs.size(); i++) {
+            String v = dnaPairs.get(i);
+            dnaTag.putString("pair_" + i, v == null ? "" : v);
+        }
+        tag.put(DNAUtil.getNbtFormDnaPairs(), dnaTag);
+
     }
 
     @Override
@@ -38,6 +51,13 @@ public class ColoredBlockEntity extends BlockEntity {
         super.load(tag);
         if (tag.contains("Color")) color = tag.getInt("Color");
         if (tag.contains("TransfurVariantId")) transfurVariantId = tag.getString("TransfurVariantId");
+        if (!tag.contains(DNAUtil.getNbtFormDnaPairs(), Tag.TAG_COMPOUND)) return;
+        CompoundTag dnaTag = tag.getCompound(DNAUtil.getNbtFormDnaPairs());
+        List<String> pairs = new ArrayList<>(DNAUtil.DNA_SLOT_COUNT);
+        for (int i = 0; i < DNAUtil.DNA_SLOT_COUNT; i++) {
+            pairs.add(dnaTag.getString("pair_" + i));
+        }
+        this.dnaPairs = pairs;
     }
 
     public void setTransfurVariant(String variantId) {
@@ -80,6 +100,17 @@ public class ColoredBlockEntity extends BlockEntity {
             return null;
         }
         return this.transfurVariantId;
+    }
+
+    public List<String> getdnaPairs() {
+        if (this.dnaPairs == null || this.dnaPairs.isEmpty()) {
+            return null;
+        }
+        return this.dnaPairs;
+    }
+
+    public void setdnaPairs(List<String> dnaPairs) {
+        this.dnaPairs = dnaPairs;
     }
 
     public int getColor() {

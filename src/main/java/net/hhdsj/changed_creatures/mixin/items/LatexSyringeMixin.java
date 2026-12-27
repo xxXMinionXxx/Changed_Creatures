@@ -4,19 +4,25 @@ import net.hhdsj.changed_creatures.ChangedCreature;
 import net.hhdsj.changed_creatures.block.ColoredBlockEntity;
 import net.hhdsj.changed_creatures.block.FilledLatexMugBlock;
 import net.hhdsj.changed_creatures.init.ChangedCreatureModBlocks;
+import net.hhdsj.changed_creatures.util.DNAUtil;
+import net.hhdsj.changed_creatures.util.DnaPairsHolder;
+import net.hhdsj.changed_creatures.util.EntityDataHelper;
 import net.ltxprogrammer.changed.Changed;
 import net.ltxprogrammer.changed.block.MugBlock;
 import net.ltxprogrammer.changed.entity.variant.TransfurVariant;
+import net.ltxprogrammer.changed.init.ChangedBlockEntities;
 import net.ltxprogrammer.changed.init.ChangedBlocks;
 import net.ltxprogrammer.changed.init.ChangedItems;
 import net.ltxprogrammer.changed.init.ChangedSounds;
 import net.ltxprogrammer.changed.item.LatexSyringe;
 import net.ltxprogrammer.changed.item.Syringe;
+import net.ltxprogrammer.changed.process.ProcessTransfur;
 import net.ltxprogrammer.changed.util.UniversalDist;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
@@ -33,6 +39,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import javax.annotation.Nullable;
+import java.util.List;
 import java.util.function.Predicate;
 
 @Mixin(value = LatexSyringe.class, remap = false)
@@ -57,6 +65,7 @@ public class LatexSyringeMixin {
         Block clickedBlock = state.getBlock();
         ItemStack stack = context.getItemInHand();
         TransfurVariant<?> variant = Syringe.getVariant(stack);
+        List<String> syringDnaPairs = DNAUtil.loadDnaPairs(stack);
 
         if (variant == null) return;
 
@@ -66,7 +75,6 @@ public class LatexSyringeMixin {
         }
 
         boolean isMyMug = clickedBlock instanceof FilledLatexMugBlock;
-        // 检查是否点击了原版 Changed 的杯子
         boolean isChangedMug = clickedBlock == changed_creatures$getMug().get();
 
         if (isMyMug || isChangedMug) {
@@ -76,15 +84,13 @@ public class LatexSyringeMixin {
                 }
             }
 
-            // 获取方块实体并注入数据
             if (level.getBlockEntity(pos) instanceof ColoredBlockEntity blockEntity) {
                 String currentVariant = blockEntity.getTransfurVariant();
-
+                List<String> dnaPairs = blockEntity.getdnaPairs();
                 // 如果杯子里没有胶液，执行注入
                 if (currentVariant == null || currentVariant.isEmpty()) {
                     blockEntity.setTransfurVariant(formVariant);
-
-                    // 强制客户端刷新渲染
+                    blockEntity.setdnaPairs(syringDnaPairs);
                     if (level.isClientSide) {
                         Minecraft.getInstance().levelRenderer.setSectionDirty(
                                 pos.getX() >> 4, pos.getY() >> 4, pos.getZ() >> 4
@@ -109,6 +115,36 @@ public class LatexSyringeMixin {
                 }
             }
         }
+    }
+    @Inject(method = "finishUsingItem", at = @At("TAIL"),remap = true)
+    private void onFinishUsingItem(ItemStack stack, Level level, LivingEntity entity,
+                                   CallbackInfoReturnable<ItemStack> cir) {
+        if (level.isClientSide) return;
+        if (!(entity instanceof Player player)) return;
+        if (ProcessTransfur.isPlayerTransfurred(player)) return;
+        if (!DNAUtil.hasDnaPairs(stack)) return;
+
+        List<String> dnaPairs = DNAUtil.loadDnaPairs(stack);
+        if (dnaPairs.isEmpty()) return;
+
+        EntityDataHelper.setDnasAndSync(player, dnaPairs);
+    }
+
+    @Inject(method = "updateCustomBlockEntityTag", at = @At("RETURN"), remap = true)
+    private void ccr$updateBlockEntityTag(BlockPos pos, Level level, @Nullable Player player,
+                                          ItemStack stack, BlockState state,
+                                          CallbackInfoReturnable<Boolean> cir) {
+        if (!DNAUtil.hasDnaPairs(stack)) return;
+        if (level.isClientSide()) return;
+
+        level.getBlockEntity(pos, ChangedBlockEntities.DROPPED_SYRINGE.get())
+                .ifPresent(be -> {
+                    if (be instanceof DnaPairsHolder holder) {
+                        System.out.println("Be ok 0");
+                        holder.ccr$setDnaPairs(DNAUtil.loadDnaPairs(stack));
+                    }
+                });
+
     }
 
     @Unique
