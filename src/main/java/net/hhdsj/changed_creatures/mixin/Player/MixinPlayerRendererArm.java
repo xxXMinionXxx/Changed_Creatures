@@ -77,4 +77,5 @@ public abstract class MixinPlayerRendererArm {
         armPart.render(poseStack, bufferSource.getBuffer(RenderType.entityCutout(texture)), packedLight, OverlayTexture.NO_OVERLAY);
         return true;
     }
+
 }

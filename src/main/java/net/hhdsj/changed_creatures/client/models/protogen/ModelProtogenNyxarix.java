@@ -3,7 +3,7 @@ package net.hhdsj.changed_creatures.client.models.protogen;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.hhdsj.changed_creatures.ChangedCreature;
-import net.hhdsj.changed_creatures.client.renderer.animate.GoodBlockAnimatorPresets;
+import net.hhdsj.changed_creatures.client.renderer.animate.ChangedCreaturesAnimatorPresets;
 import net.hhdsj.changed_creatures.entity.protogen.ProtogenNyxarixEntity;
 import net.ltxprogrammer.changed.client.renderer.animate.HumanoidAnimator;
 import net.ltxprogrammer.changed.client.renderer.model.AdvancedHumanoidModel;
@@ -85,7 +85,7 @@ public class ModelProtogenNyxarix extends AdvancedHumanoidModel<ProtogenNyxarixE
         lowerLeftTentacle.add(last(lowerLeftTentacle).getChild("TentaclePadLL"));
 
         animator = HumanoidAnimator.of(this).hipOffset(-1.5f).legLength(13.0f)
-                .addPreset(GoodBlockAnimatorPresets.ProtogenNyxarixWaterLike(
+                .addPreset(ChangedCreaturesAnimatorPresets.ProtogenNyxarixWaterLike(
                         Head, Head.getChild("LeftEar"), Head.getChild("RightEar"),
                         Torso, LeftArm2, RightArm2, LeftArm, RightArm,
                         Tail, List.of(tailPrimary, tailSecondary, tailTertiary),

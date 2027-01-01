@@ -3,7 +3,7 @@ package net.hhdsj.changed_creatures.client.models.armors.changed;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.hhdsj.changed_creatures.ChangedCreature;
-import net.hhdsj.changed_creatures.client.renderer.animate.GoodBlockAnimatorPresets;
+import net.hhdsj.changed_creatures.client.renderer.animate.ChangedCreaturesAnimatorPresets;
 import net.ltxprogrammer.changed.client.renderer.animate.HumanoidAnimator;
 import net.ltxprogrammer.changed.client.renderer.model.armor.ArmorModel;
 import net.ltxprogrammer.changed.client.renderer.model.armor.ArmorModelSet;
@@ -64,7 +64,7 @@ public class ArmorLatexMaleWolfWingedDragonModel<T extends ChangedEntity> extend
 
         this.animator = HumanoidAnimator.of(this)
                 .hipOffset(-1.5F)
-                .addPreset(GoodBlockAnimatorPresets.WingedWolfDragonArmor(
+                .addPreset(ChangedCreaturesAnimatorPresets.WingedWolfDragonArmor(
                         this.Head, this.Torso, this.LeftArm, this.RightArm,
                         this.LeftLeg, leftLowerLeg, leftFoot, leftFoot.getChild("LeftPad"),
                         this.RightLeg, rightLowerLeg, rightFoot, rightFoot.getChild("RightPad"),

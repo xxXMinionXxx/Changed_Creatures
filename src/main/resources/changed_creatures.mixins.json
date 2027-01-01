@@ -22,6 +22,7 @@
     "Player.PlayerMixin"
   ],
   "client": [
+    "changed.TransfurredPlayerRendererMixin",
     "client.gui.GuiMixin",
     "client.gui.InventoryScreenMixin",
     "Player.CameraMixin",

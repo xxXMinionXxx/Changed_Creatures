@@ -53,16 +53,7 @@ import net.hhdsj.changed_creatures.entity.wolf_dragon.LatexXuanJinWolfDragonEnti
 import net.foxyas.changedaddon.init.ChangedAddonAbilities;
 import net.hhdsj.changed_creatures.entity.dragon.boss.AbyssNightmareDragonBeastEntity;
 import net.hhdsj.changed_creatures.entity.owl.boss.LatexNightOwlEntity;
-import net.hhdsj.changed_creatures.entity.cat.*;
-import net.hhdsj.changed_creatures.entity.dragon.*;
-import net.hhdsj.changed_creatures.entity.fox.*;
-import net.hhdsj.changed_creatures.entity.projectile.*;
 import net.hhdsj.changed_creatures.entity.protogen.*;
-import net.hhdsj.changed_creatures.entity.pup.*;
-import net.hhdsj.changed_creatures.entity.shark.*;
-import net.hhdsj.changed_creatures.entity.taur.*;
-import net.hhdsj.changed_creatures.entity.wolf.*;
-import net.hhdsj.changed_creatures.entity.wolf_dragon.*;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.monster.*;
 //FORGE导入
@@ -86,7 +77,15 @@ import java.util.stream.Stream;
 @SuppressWarnings("unused")
 public class ChangedCreatureModTransfurVariants {
     public static final DeferredRegister<TransfurVariant<?>> REGISTRY = ChangedRegistry.TRANSFUR_VARIANT.createDeferred("changed_creatures");
-	public static final RegistryObject<TransfurVariant<LatexCyanProtogenEntity>> LATEX_CYAN_PROTOGEN =
+	public static final RegistryObject<TransfurVariant<EmberProtogenEntity>> EMBER_PROTOGEN_DRAGON =
+			REGISTRY.register("ember_protogen_dragon", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.EMBER_PROTOGEN_DRAGON).build());
+    public static final RegistryObject<TransfurVariant<DeepSeaFrostScaleProtogenDragonEntity>> DEEP_SEA_FROST_SCALE_DRAGON =
+            REGISTRY.register("form_deep_sea_frost_scale_protogen_dragon", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.DEEP_SEA_FROST_SCALE_DRAGON)
+                    .addAbility(ChangedAbilities.TOGGLE_NIGHT_VISION)
+                    .addAbility(ChangedAbilities.GRAB_ENTITY_ABILITY)
+                    .build());
+
+    public static final RegistryObject<TransfurVariant<LatexCyanProtogenEntity>> LATEX_CYAN_PROTOGEN =
 			REGISTRY.register("form_latex_cyan_protogen", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.LATEX_CYAN_PROTOGEN)
 					.addAbility(ChangedAbilities.TOGGLE_NIGHT_VISION)
 					.addAbility(ChangedAbilities.GRAB_ENTITY_ABILITY)

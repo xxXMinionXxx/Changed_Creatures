@@ -3,7 +3,7 @@ package net.hhdsj.changed_creatures.client.models.taur;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.hhdsj.changed_creatures.ChangedCreature;
-import net.hhdsj.changed_creatures.client.renderer.animate.GoodBlockAnimatorPresets;
+import net.hhdsj.changed_creatures.client.renderer.animate.ChangedCreaturesAnimatorPresets;
 import net.hhdsj.changed_creatures.entity.taur.LatexFrostScaleDragonTaurEntity;
 import net.ltxprogrammer.changed.client.renderer.animate.HumanoidAnimator;
 import net.ltxprogrammer.changed.client.renderer.model.AdvancedHumanoidModel;
@@ -70,7 +70,7 @@ public class ModelLatexFrostScaleDragonTaur extends AdvancedHumanoidModel<LatexF
         var leftWingRoot = LeftWing.getChild("leftWingRoot");
         var rightWingRoot = RightWing.getChild("rightWingRoot");
 
-        animator = HumanoidAnimator.of(this).addPreset(GoodBlockAnimatorPresets.FrostScaleDragonTaurLike(
+        animator = HumanoidAnimator.of(this).addPreset(ChangedCreaturesAnimatorPresets.FrostScaleDragonTaurLike(
         Head, Head.getChild("bone").getChild("Left"), Head.getChild("bone").getChild("Right"),
         Torso, LeftArm, RightArm,
         LowerTorso, FrontLeftLeg,

@@ -17,6 +17,7 @@ import net.minecraftforge.items.ItemHandlerHelper;
 public class DEBUG {
     public static float wingY = 0;
     public static float wingZ = 0;
+    public static float wingX = 0;
     private static final boolean DEBUG = true;
     private static final int RADIUS = 6;
 
@@ -49,13 +50,20 @@ public class DEBUG {
 
     /** 纯客户端的测试命令：只改渲染参数 */
     private static void handleClientSide(String msg) {
-        if ("test2-0".equals(msg)) wingY += 0.1f;
-        if ("test2-1".equals(msg)) wingY -= 0.1f;
-        if ("test3-0".equals(msg)) wingZ += 0.1f;
-        if ("test3-1".equals(msg)) wingZ -= 0.1f;
+        if ("testy+".equals(msg)) wingY += 0.1f;
+        if ("testy-".equals(msg)) wingY -= 0.1f;
+        if ("testz+".equals(msg)) wingZ += 0.1f;
+        if ("testz-".equals(msg)) wingZ -= 0.1f;
+        if ("testx+".equals(msg)) wingX += 0.1f;
+        if ("testx-".equals(msg)) wingX -= 0.1f;
+        if ("test-r".equals(msg)) {
+            wingX = 0f;
+            wingY = 0f;
+            wingZ = 0f;
+        }
 
         if (msg.startsWith("test2") || msg.startsWith("test3")) {
-            System.out.println("[Client] wingY=" + wingY + ", wingZ=" + wingZ);
+            System.out.println("[Client] wingX=" + wingX + ", wingY=" + wingY +", wingZ=" + wingZ);
         }
     }
 

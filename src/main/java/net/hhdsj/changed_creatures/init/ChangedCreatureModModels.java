@@ -45,6 +45,8 @@ import net.hhdsj.changed_creatures.client.models.other.ModelLatexWing;
 import net.hhdsj.changed_creatures.client.models.other.TailModel;
 import net.hhdsj.changed_creatures.client.models.owl.boss.ModelLatexNightOwl;
 import net.hhdsj.changed_creatures.client.models.owl.boss.ModelLatexNightOwlBoss;
+import net.hhdsj.changed_creatures.client.models.protogen.ModelDeepSeaFrostScaleProtogenDragon;
+import net.hhdsj.changed_creatures.client.models.protogen.ModelEmberProtogen;
 import net.hhdsj.changed_creatures.client.models.protogen.ModelLatexCyanProtogen;
 import net.hhdsj.changed_creatures.client.models.protogen.ModelProtogenNyxarix;
 import net.hhdsj.changed_creatures.client.models.pup.ModelBlackPupMale;
@@ -134,6 +136,8 @@ public class ChangedCreatureModModels {
 		event.registerLayerDefinition(ModelFursuitProtogen.LAYER_LOCATION,ModelFursuitProtogen::createBodyLayer);
 		event.registerLayerDefinition(ModelProtogenNyxarix.LAYER_LOCATION, ModelProtogenNyxarix::createBodyLayer);
 		event.registerLayerDefinition(ModelLatexCyanProtogen.LAYER_LOCATION, ModelLatexCyanProtogen::createBodyLayer);
+		event.registerLayerDefinition(ModelDeepSeaFrostScaleProtogenDragon.LAYER_LOCATION, ModelDeepSeaFrostScaleProtogenDragon::createBodyLayer);
+		event.registerLayerDefinition(ModelEmberProtogen.LAYER_LOCATION, ModelEmberProtogen::createBodyLayer);
 
 		// pup
 		event.registerLayerDefinition(ModelBlackPupMale.LAYER_LOCATION, ModelBlackPupMale::createBodyLayer);

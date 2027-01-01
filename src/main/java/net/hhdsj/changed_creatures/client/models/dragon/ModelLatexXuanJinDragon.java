@@ -3,7 +3,7 @@ package net.hhdsj.changed_creatures.client.models.dragon;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.hhdsj.changed_creatures.ChangedCreature;
-import net.hhdsj.changed_creatures.client.renderer.animate.GoodBlockAnimatorPresets;
+import net.hhdsj.changed_creatures.client.renderer.animate.ChangedCreaturesAnimatorPresets;
 import net.hhdsj.changed_creatures.entity.dragon.LatexXuanJinDragonEntity;
 import net.ltxprogrammer.changed.client.renderer.animate.HumanoidAnimator;
 import net.ltxprogrammer.changed.client.renderer.model.AdvancedHumanoidModel;
@@ -63,7 +63,7 @@ public class ModelLatexXuanJinDragon extends AdvancedHumanoidModel<LatexXuanJinD
 		var rightWingRoot = RightWing.getChild("rightWingRoot");
 
 		animator = HumanoidAnimator.of(this).hipOffset(-1.5f)
-				.addPreset(GoodBlockAnimatorPresets.wingedonlyrootDragonLike(
+				.addPreset(ChangedCreaturesAnimatorPresets.wingedonlyrootDragonLike(
 						Head, Torso, LeftArm, RightArm,
 						Tail, List.of(tailPrimary, tailSecondary, tailTertiary),
 						LeftLeg, leftLowerLeg, leftFoot, leftFoot.getChild("LeftPad"), RightLeg, rightLowerLeg, rightFoot, rightFoot.getChild("RightPad"),

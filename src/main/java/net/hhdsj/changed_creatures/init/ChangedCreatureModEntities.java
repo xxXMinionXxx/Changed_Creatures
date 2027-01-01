@@ -16,6 +16,8 @@ import net.hhdsj.changed_creatures.entity.fox.*;
 import net.hhdsj.changed_creatures.entity.owl.boss.LatexNightOwlBossEntity;
 import net.hhdsj.changed_creatures.entity.owl.boss.LatexNightOwlEntity;
 import net.hhdsj.changed_creatures.entity.projectile.*;
+import net.hhdsj.changed_creatures.entity.protogen.DeepSeaFrostScaleProtogenDragonEntity;
+import net.hhdsj.changed_creatures.entity.protogen.EmberProtogenEntity;
 import net.hhdsj.changed_creatures.entity.protogen.LatexCyanProtogenEntity;
 import net.hhdsj.changed_creatures.entity.protogen.ProtogenNyxarixEntity;
 import net.hhdsj.changed_creatures.entity.pup.BlackpupmaleEntity;
@@ -89,6 +91,16 @@ public class ChangedCreatureModEntities {
         public S getSecond() { return second; }
     }
 
+    // 实体容器
+    private static final List<RegistryObject<? extends EntityType<?>>> wolfRegistry = new ArrayList<>();
+    private static final List<RegistryObject<? extends EntityType<?>>> foxRegistry = new ArrayList<>();
+    private static final List<RegistryObject<? extends EntityType<?>>> sharkRegistry = new ArrayList<>();
+    private static final List<RegistryObject<? extends EntityType<?>>> pupRegistry = new ArrayList<>();
+    private static final List<RegistryObject<? extends EntityType<?>>> dragonRegistry = new ArrayList<>();
+    private static final List<RegistryObject<? extends EntityType<?>>> protogenRegistry = new ArrayList<>();
+    private static final List<RegistryObject<? extends EntityType<?>>> catRegistry = new ArrayList<>();
+    private static final List<RegistryObject<? extends EntityType<?>>> taurRegistry = new ArrayList<>();
+
     // 狐狸变体
     public static final RegistryObject<EntityType<LatexOrangeFoxEntity>> LATEX_ORANGE_FOX;
     public static final RegistryObject<EntityType<LatexRadiationFoxEntity>> LATEX_RADIATION_FOX;
@@ -99,6 +111,7 @@ public class ChangedCreatureModEntities {
     public static final RegistryObject<EntityType<LatexFloraFoxEntity>> LATEX_FLORA_FOX;
     public static final RegistryObject<EntityType<LatexEtanKindEntity>> LATEX_ETAN_KIND;
     public static final RegistryObject<EntityType<LatexIngerteFoxEntity>> LATEX_INGERTE_FOX;
+
     // 鲨鱼变体
     public static final RegistryObject<EntityType<LatexKcahraSharkEntity>> LATEX_KCAHRA_SHARK;
     public static final RegistryObject<EntityType<LatexEnkangDragonSharkEntity>> LATEX_ENKANG_DRAGON_SHARK;
@@ -139,7 +152,7 @@ public class ChangedCreatureModEntities {
     public static final RegistryObject<EntityType<LatexEmberscalesMagmaDragonMaleEntity>> LATEX_EMBERSCALES_MAGMA_DRAGON_MALE;
     public static final RegistryObject<EntityType<LatexXuanJinDragonEntity>> LATEX_XUAN_JIN_DRAGON;
     public static final RegistryObject<EntityType<LatexEyroEndDragonEntity>> LATEX_EYRO_END_DRAGON;
-
+    public static final RegistryObject<EntityType<EmberProtogenEntity>> EMBER_PROTOGEN_DRAGON;
     // BOSS变体
     public static final RegistryObject<EntityType<LatexIceFieldWolfDragonBossEntity>> LATEX_ICE_FIELD_WOLF_DRAGON_BOSS;
     public static final RegistryObject<EntityType<LatexNightOwlBossEntity>> LATEX_NIGHT_OWL_DRAGON_BOSS;
@@ -154,25 +167,42 @@ public class ChangedCreatureModEntities {
     public static final RegistryObject<EntityType<BlueCrystalProjectile>> BLUECRYSTALPROJECTILE;
     public static final RegistryObject<EntityType<ThrownCrystalJavelinTrident>> THROWN_CRYSTAL_JAVELIN;
     public static final RegistryObject<EntityType<CrystalArrow>> CRYSTAL_ARROW;
-    //龙鲨变体
+    // 龙鲨变体
     public static final RegistryObject<EntityType<LatexLuoLongDragonSharkEntity>> LUOLONG_DRAGON_SHARK;
-    //Cat Latex
+    // Cat Latex
     public static final RegistryObject<EntityType<LatexBlueveCatEntity>> LATEX_BLUEVE_CAT;
 
     public static final RegistryObject<EntityType<ProtogenNyxarixEntity>> PROTOGEN_NYXARIX;
     public static final RegistryObject<EntityType<LatexCyanProtogenEntity>> LATEX_CYAN_PROTOGEN;
-
-    //龙狼变体
+    public static final RegistryObject<EntityType<DeepSeaFrostScaleProtogenDragonEntity>> DEEP_SEA_FROST_SCALE_DRAGON;
+    // 龙狼变体
     public static final RegistryObject<EntityType<LatexXuanJinWolfDragonEntity>> LATEX_XUAN_JIN_WOLF_DRAGON;
 
-    //其它
+    // 其它
     public static final RegistryObject<EntityType<LatexAgmisnBotEntity>> LATEX_AGMISN_BOT;
     public static final RegistryObject<EntityType<AbyssNightmareCrystal>> ABYSS_NIGHTMARE_CRYSTAL;
     public static final RegistryObject<EntityType<NightmareShadeEntity>> NIGHTMARE_SHADE;
     public static final RegistryObject<EntityType<NightmareCrystalEntity>> NIGHTMARE_CRYSTAL;
     public static final RegistryObject<EntityType<AbyssNightmareProjectile>> ABYSS_NIGHTMARE_PROJECTILE;
+
     static {
-        LATEX_CYAN_PROTOGEN = registerSpawning("latex_cyan_protogen",0xffffff,0xb4f9ff,
+        EMBER_PROTOGEN_DRAGON = protogen("ember_protogen_dragon", 0x111111, 0x0b103e,
+                EntityType.Builder.of(EmberProtogenEntity::new, MobCategory.MONSTER)
+                        .setShouldReceiveVelocityUpdates(true)
+                        .setTrackingRange(64)
+                        .setUpdateInterval(3)
+                        .sized(0.6f * 0.7f, 1.92f * 0.7f),
+                EmberProtogenEntity::createLatexAttributes);
+
+        DEEP_SEA_FROST_SCALE_DRAGON = protogen("deep_sea_frost_scale_protogen_dragon", 0x111111, 0x0b103e,
+                EntityType.Builder.of(DeepSeaFrostScaleProtogenDragonEntity::new, MobCategory.MONSTER)
+                        .setShouldReceiveVelocityUpdates(true)
+                        .setTrackingRange(64)
+                        .setUpdateInterval(3)
+                        .sized(0.6f, 1.92f),
+                DeepSeaFrostScaleProtogenDragonEntity::createLatexAttributes);
+
+        LATEX_CYAN_PROTOGEN = protogen("latex_cyan_protogen", 0xffffff, 0xb4f9ff,
                 EntityType.Builder.of(LatexCyanProtogenEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -180,7 +210,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.92f),
                 LatexCyanProtogenEntity::createLatexAttributes);
 
-        ABYSS_NIGHTMARE_DRAGON_BEAST = registerSpawning("abyss_nightmare_dragon_beast", 0x141414, 0x00c1ff,
+        ABYSS_NIGHTMARE_DRAGON_BEAST = dragon("abyss_nightmare_dragon_beast", 0x141414, 0x00c1ff,
                 EntityType.Builder.of(AbyssNightmareDragonBeastEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -188,7 +218,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.92f),
                 AbstractFlyingCapableEntity::createFlyingLatexAttributes);
 
-        ABYSS_NIGHT_MARE_DRAGON_BEAST_BOSS = registerSpawning("abyss_night_mare_dragon_beast_boss", 0x141414, 0x00ffff,
+        ABYSS_NIGHT_MARE_DRAGON_BEAST_BOSS = dragon("abyss_night_mare_dragon_beast_boss", 0x141414, 0x00ffff,
                 EntityType.Builder.of(AbyssNightmareDragonBeastBossEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(160)
@@ -226,7 +256,8 @@ public class ChangedCreatureModEntities {
                         .setUpdateInterval(3)
                         .sized(1.4f, 0.8f),
                 LatexAgmisnBotEntity::createLatexAttributes);
-        LATEX_MOCHA_WOLF = registerSpawning("latex_mocha_wolf",0x3b3b3b,0x84443a,
+
+        LATEX_MOCHA_WOLF = wolf("latex_mocha_wolf", 0x3b3b3b, 0x84443a,
                 EntityType.Builder.of(LatexMoChaWolfEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -234,7 +265,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.92f),
                 LatexMoChaWolfEntity::createLatexAttributes);
 
-        LATEX_INGERTE_FOX = registerSpawning("latex_ingerte_fox", 0xfeb46b, 0xffeb7b,
+        LATEX_INGERTE_FOX = fox("latex_ingerte_fox", 0xfeb46b, 0xffeb7b,
                 EntityType.Builder.of(LatexIngerteFoxEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -242,7 +273,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.92f),
                 LatexIngerteFoxEntity::createLatexAttributes);
 
-        LATEX_EYRO_END_DRAGON = registerSpawning("latex_eyro_end_dragon", 0x57e4ff, 0x98ffff,
+        LATEX_EYRO_END_DRAGON = dragon("latex_eyro_end_dragon", 0x57e4ff, 0x98ffff,
                 EntityType.Builder.of(LatexEyroEndDragonEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -250,21 +281,23 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.92f),
                 AbstractFlyingCapableEntity::createFlyingLatexAttributes);
 
-        LATEX_XUAN_JIN_DRAGON = registerSpawning("latex_xuan_jin_dragon", 0x1c2126, 0xe6ab00,
+        LATEX_XUAN_JIN_DRAGON = dragon("latex_xuan_jin_dragon", 0x1c2126, 0xe6ab00,
                 EntityType.Builder.<LatexXuanJinDragonEntity>of(LatexXuanJinDragonEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
                         .sized(0.6f, 1.92f),
                 AbstractFlyingCapableEntity::createFlyingLatexAttributes);
-        LATEX_XUAN_JIN_WOLF_DRAGON = registerSpawning("latex_xuan_jin_wolf_dragon", 0x1c2126, 0xe6ab00,
+
+        LATEX_XUAN_JIN_WOLF_DRAGON = wolf("latex_xuan_jin_wolf_dragon", 0x1c2126, 0xe6ab00,
                 EntityType.Builder.<LatexXuanJinWolfDragonEntity>of(LatexXuanJinWolfDragonEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
                         .sized(0.6f, 1.92f),
                 LatexXuanJinWolfDragonEntity::createLatexAttributes);
-        LATEX_PEAUNT_BUTTER_WOLF = registerSpawning("latex_peaunt_butter_wolf", 0xFDCD6E, 0xFEF19B,
+
+        LATEX_PEAUNT_BUTTER_WOLF = wolf("latex_peaunt_butter_wolf", 0xFDCD6E, 0xFEF19B,
                 EntityType.Builder.<LatexPeanutButterWolfEntity>of(LatexPeanutButterWolfEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -272,7 +305,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.92f),
                 LatexPeanutButterWolfEntity::createLatexAttributes);
 
-        LATEX_STEPPEN_WOLF = registerSpawning("latex_steppen_wolf", 0x303030, 0xffffff,
+        LATEX_STEPPEN_WOLF = wolf("latex_steppen_wolf", 0x303030, 0xffffff,
                 EntityType.Builder.<LatexSteppenWolfEntity>of(LatexSteppenWolfEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -280,7 +313,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.92f),
                 LatexSteppenWolfEntity::createLatexAttributes);
 
-        PROTOGEN_NYXARIX = registerSpawning("protogen_nyxarix", 0xFFFFFF, 0x00ffff,
+        PROTOGEN_NYXARIX = protogen("protogen_nyxarix", 0xFFFFFF, 0x00ffff,
                 EntityType.Builder.<ProtogenNyxarixEntity>of(ProtogenNyxarixEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -288,7 +321,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.92f),
                 ProtogenNyxarixEntity::createLatexAttributes);
 
-        LATEX_EMBERSCALES_MAGMA_DRAGON_MALE = registerSpawning("latex_emberscales_magma_dragon_male", 0x8d0d01, 0xfa2303,
+        LATEX_EMBERSCALES_MAGMA_DRAGON_MALE = dragon("latex_emberscales_magma_dragon_male", 0x8d0d01, 0xfa2303,
                 EntityType.Builder.<LatexEmberscalesMagmaDragonMaleEntity>of(LatexEmberscalesMagmaDragonMaleEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -296,13 +329,13 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.92f),
                 AbstractFlyingCapableEntity::createFlyingLatexAttributes);
 
-        LATEX_FROST_SCALE_DRAGON_TAUR = registerSpawning("latex_frost_scale_dragon_taur", 0x232323, 0x00ffff,
+        LATEX_FROST_SCALE_DRAGON_TAUR = taur("latex_frost_scale_dragon_taur", 0x232323, 0x00ffff,
                 EntityType.Builder.<LatexFrostScaleDragonTaurEntity>of(LatexFrostScaleDragonTaurEntity::new, MobCategory.MONSTER)
                         .clientTrackingRange(10)
                         .sized(1.4f, 2.5f),
                 LatexFrostScaleDragonTaurEntity::createLatexAttributes);
 
-        LATEX_CRYSTAL_JELLY = registerSpawning("latex_crystal_jelly_dragon", 0x1c408f, 0x42d3ff,
+        LATEX_CRYSTAL_JELLY = dragon("latex_crystal_jelly_dragon", 0x1c408f, 0x42d3ff,
                 EntityType.Builder.<LatexCrystalJellyDragonEntity>of(LatexCrystalJellyDragonEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -310,7 +343,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.92f),
                 LatexCrystalJellyDragonEntity::createLatexAttributes);
 
-        LATEX_DUSK_DAWN_DRAGON_FEMALE = registerSpawning("latex_dusk_dawn_wolf_female", 0x000000, 0xffffff,
+        LATEX_DUSK_DAWN_DRAGON_FEMALE = wolf("latex_dusk_dawn_wolf_female", 0x000000, 0xffffff,
                 EntityType.Builder.<LatexDuskDawnDragonFemaleEntity>of(LatexDuskDawnDragonFemaleEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -318,7 +351,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.92f),
                 AbstractFlyingCapableEntity::createFlyingLatexAttributes);
 
-        LATEX_DUSK_DAWN_DRAGON = registerSpawning("latex_dusk_dawn_wolf", 0x000000, 0xffffff,
+        LATEX_DUSK_DAWN_DRAGON = wolf("latex_dusk_dawn_wolf", 0x000000, 0xffffff,
                 EntityType.Builder.<LatexDuskDawnDragonEntity>of(LatexDuskDawnDragonEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -326,7 +359,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.92f),
                 AbstractFlyingCapableEntity::createFlyingLatexAttributes);
 
-        LATEX_ETAN_KIND = registerSpawning("latex_etan_kind", 0x3c6a7d, 0xe9e564,
+        LATEX_ETAN_KIND = fox("latex_etan_kind", 0x3c6a7d, 0xe9e564,
                 EntityType.Builder.<LatexEtanKindEntity>of(LatexEtanKindEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -334,7 +367,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.95f),
                 LatexEtanKindEntity::createAttributes);
 
-        LUOLONG_DRAGON_SHARK = registerSpawning("latex_luo_long_dragon_shark", 0x282b30, 0xe2506c,
+        LUOLONG_DRAGON_SHARK = shark("latex_luo_long_dragon_shark", 0x282b30, 0xe2506c,
                 EntityType.Builder.<LatexLuoLongDragonSharkEntity>of(LatexLuoLongDragonSharkEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -342,7 +375,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.95f),
                 LatexLuoLongDragonSharkEntity::createLatexAttributes);
 
-        LATEX_FLORA_FOX = registerSpawning("latex_flora_fox_female", 0xd72454, 0xfdb1ef,
+        LATEX_FLORA_FOX = fox("latex_flora_fox_female", 0xd72454, 0xfdb1ef,
                 EntityType.Builder.<LatexFloraFoxEntity>of(LatexFloraFoxEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -350,7 +383,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.95f),
                 LatexFloraFoxEntity::createLatexAttributes);
 
-        LATEX_YUE_XI_FOX_FEMALE = registerSpawning("latex_yue_xi_fox_female", 0xff9f0d, 0xffee86,
+        LATEX_YUE_XI_FOX_FEMALE = fox("latex_yue_xi_fox_female", 0xff9f0d, 0xffee86,
                 EntityType.Builder.<LatexYueXiFoxFemaleEntity>of(LatexYueXiFoxFemaleEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -358,7 +391,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.95f),
                 LatexYueXiFoxFemaleEntity::createLatexAttributes);
 
-        LATEX_QIAN_GUI_SHARK = registerSpawning("latex_qian_gui_shark", 0xcce063, 0x435150,
+        LATEX_QIAN_GUI_SHARK = shark("latex_qian_gui_shark", 0xcce063, 0x435150,
                 EntityType.Builder.<LatexQianGuiSharkEntity>of(LatexQianGuiSharkEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -366,7 +399,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.95f),
                 LatexQianGuiSharkEntity::createLatexAttributes);
 
-        LATEX_GAO_HUI_FOX = registerSpawning("latex_gao_hui_fox", 0x7478fe, 0x8c74fe,
+        LATEX_GAO_HUI_FOX = fox("latex_gao_hui_fox", 0x7478fe, 0x8c74fe,
                 EntityType.Builder.<LatexGaoHuiFoxEntity>of(LatexGaoHuiFoxEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -374,7 +407,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.95f),
                 LatexGaoHuiFoxEntity::createLatexAttributes);
 
-        LATEX_HYAZINTHE_FOX = registerSpawning("latex_hyazinthe_fox", 0xFF62FF, 0xFF84FF,
+        LATEX_HYAZINTHE_FOX = fox("latex_hyazinthe_fox", 0xFF62FF, 0xFF84FF,
                 EntityType.Builder.<LatexHyazintheFoxEntity>of(LatexHyazintheFoxEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -382,7 +415,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 2f),
                 LatexHyazintheFoxEntity::createLatexAttributes);
 
-        LATEX_ENKANG_DRAGON_SHARK = registerSpawning("latex_enkang_dragon_shark", 0x00b4ff, 0x0071a0,
+        LATEX_ENKANG_DRAGON_SHARK = shark("latex_enkang_dragon_shark", 0x00b4ff, 0x0071a0,
                 EntityType.Builder.<LatexEnkangDragonSharkEntity>of(LatexEnkangDragonSharkEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -391,7 +424,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.95f),
                 LatexEnkangDragonSharkEntity::createLatexAttributes);
 
-        LATEX_DAWN_WOLF = registerSpawning("latex_dawn_wolf", 0xa2eaff, 0x42c7ed,
+        LATEX_DAWN_WOLF = wolf("latex_dawn_wolf", 0xa2eaff, 0x42c7ed,
                 EntityType.Builder.<LatexDawnWolfEntity>of(LatexDawnWolfEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -399,7 +432,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.95f),
                 LatexDawnWolfEntity::createLatexAttributes);
 
-        LATEX_BLUEVE_CAT = registerSpawning("latex_blueve_cat", 0xf0f0f0, 0x4ea1ef,
+        LATEX_BLUEVE_CAT = cat("latex_blueve_cat", 0xf0f0f0, 0x4ea1ef,
                 EntityType.Builder.<LatexBlueveCatEntity>of(LatexBlueveCatEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -407,23 +440,23 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.95f),
                 LatexBlueveCatEntity::createLatexAttributes);
 
-        LATEX_CHENG_XI = registerSpawning("latex_cheng_xi_fox", 0xFDCD6E, 0xFEF19B,
+        LATEX_CHENG_XI = wolf("latex_cheng_xi_fox", 0xFDCD6E, 0xFEF19B,
                 EntityType.Builder.<LatexChengXiEntity>of(LatexChengXiEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
                         .sized(0.6f, 1.95f),
-                LatexChengXiEntity::createLatexAttributes);  // 使用父类默认属性
-        // 狐狸变体 - 使用注册方法
-        LATEX_ORANGE_FOX = registerSpawning("latex_orange_fox", 0xFF8C42, 0xFF5500,
+                LatexChengXiEntity::createLatexAttributes);
+
+        LATEX_ORANGE_FOX = fox("latex_orange_fox", 0xFF8C42, 0xFF5500,
                 EntityType.Builder.<LatexOrangeFoxEntity>of(LatexOrangeFoxEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
                         .sized(0.6f, 1.95f),
-                LatexOrangeFoxEntity::createLatexAttributes);  // 使用父类默认属性
+                LatexOrangeFoxEntity::createLatexAttributes);
 
-        LATEX_FRUIT_DRAGON_WOLF = registerSpawning("latex_fruit_dragon_wolf", 0x5AD700, 0x4EBA00,
+        LATEX_FRUIT_DRAGON_WOLF = wolf("latex_fruit_dragon_wolf", 0x5AD700, 0x4EBA00,
                 EntityType.Builder.<LatexFruitDragonEntity>of(LatexFruitDragonEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -431,7 +464,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.7f, 1.93f),
                 LatexRadiationFoxEntity::createLatexAttributes);
 
-        LATEX_RADIATION_FOX = registerSpawning("latex_radiation_fox", 0x7CFC00, 0x32CD32,
+        LATEX_RADIATION_FOX = fox("latex_radiation_fox", 0x7CFC00, 0x32CD32,
                 EntityType.Builder.<LatexRadiationFoxEntity>of(LatexRadiationFoxEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -439,7 +472,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.7f, 1.93f),
                 LatexRadiationFoxEntity::createLatexAttributes);
 
-        LATEX_NEONDIMNESS_WOLF = registerSpawning("latex_neondimness_wolf", 0x333333, 0x444444,
+        LATEX_NEONDIMNESS_WOLF = wolf("latex_neondimness_wolf", 0x333333, 0x444444,
                 EntityType.Builder.<LatexNeondimnessWolfEntity>of(LatexNeondimnessWolfEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -447,8 +480,8 @@ public class ChangedCreatureModEntities {
                         .sized(0.7f, 1.93f),
                 LatexNeondimnessWolfEntity::createLatexAttributes);
 
-        // 鲨鱼变体
-        LATEX_KCAHRA_SHARK = registerAquaticSpawning("latex_kcahra_shark", 0x222222, 0xffffff,
+        // 鲨鱼变体（水生生成重载）
+        LATEX_KCAHRA_SHARK = shark("latex_kcahra_shark", 0x222222, 0xffffff,
                 EntityType.Builder.<LatexKcahraSharkEntity>of(LatexKcahraSharkEntity::new, MobCategory.WATER_CREATURE)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -458,7 +491,7 @@ public class ChangedCreatureModEntities {
                 2);
 
         // 狼变体
-        LATEX_DARKFU_WOLF_MALE = registerSpawning("latex_darkfu_wolf_male", 0x4A4A4A, 0x2D2D2D,
+        LATEX_DARKFU_WOLF_MALE = wolf("latex_darkfu_wolf_male", 0x4A4A4A, 0x2D2D2D,
                 EntityType.Builder.<DarkfuLatexWolfMaleEntity>of(DarkfuLatexWolfMaleEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -466,7 +499,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.99f),
                 DarkfuLatexWolfMaleEntity::createLatexAttributes);
 
-        LATEX_PURPLE_WS_WOLF = registerSpawning("latex_purple_ws_wolf", 0x800080, 0x9932CC,
+        LATEX_PURPLE_WS_WOLF = wolf("latex_purple_ws_wolf", 0x800080, 0x9932CC,
                 EntityType.Builder.<LatexpurplewswolfEntity>of(LatexpurplewswolfEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -474,7 +507,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.9f),
                 LatexpurplewswolfEntity::createLatexAttributes);
 
-        LATEX_THREE_MONTH_WOLF = registerSpawning("latex_three_month_wolf", 0xFF62FF, 0xFF84FF,
+        LATEX_THREE_MONTH_WOLF = wolf("latex_three_month_wolf", 0xFF62FF, 0xFF84FF,
                 EntityType.Builder.<LatexthreemonthwolfEntity>of(LatexthreemonthwolfEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -482,7 +515,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.9f, 2.15f),
                 LatexthreemonthwolfEntity::createLatexAttributes);
 
-        LATEX_PRTPLE_COOC_WOLF = registerSpawning("latex_purple_cooc_wolf", 0x9370DB, 0xBA55D3,
+        LATEX_PRTPLE_COOC_WOLF = wolf("latex_purple_cooc_wolf", 0x9370DB, 0xBA55D3,
                 EntityType.Builder.<LatexPurplecoocwolfEntity>of(LatexPurplecoocwolfEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -490,7 +523,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.8f),
                 LatexPurplecoocwolfEntity::createLatexAttributes);
 
-        LATEX_ICE_FIELD_WOLF_DRAGON = registerSpawning("latex_ice_field_wolf_dragon", 0x87CEEB, 0x4682B4,
+        LATEX_ICE_FIELD_WOLF_DRAGON = wolf("latex_ice_field_wolf_dragon", 0x87CEEB, 0x4682B4,
                 EntityType.Builder.<LatexIceFieldWolfDragonEntity>of(LatexIceFieldWolfDragonEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -498,7 +531,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.7f, 1.93f),
                 LatexIceFieldWolfDragonEntity::createLatexAttributes);
 
-        LATEX_DIVINE_SWORD_KITSUNE = registerSpawning("latex_divine_sword_kitsune", 0xFD1C0A, 0xFFFFFF,
+        LATEX_DIVINE_SWORD_KITSUNE = fox("latex_divine_sword_kitsune", 0xFD1C0A, 0xFFFFFF,
                 EntityType.Builder.<LatexDivineSwordKitsuneEntity>of(LatexDivineSwordKitsuneEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -507,7 +540,7 @@ public class ChangedCreatureModEntities {
                 LatexDivineSwordKitsuneEntity::createLatexAttributes);
 
         // 幼崽变体
-        BLACK_PUP_MALE = registerSpawning("black_pup_male", 0x000000, 0x333333,
+        BLACK_PUP_MALE = pup("black_pup_male", 0x000000, 0x333333,
                 EntityType.Builder.<BlackpupmaleEntity>of(BlackpupmaleEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -515,7 +548,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.4f, 0.7f),
                 BlackpupmaleEntity::createLatexAttributes);
 
-        WHITE_BLUE_PUP = registerSpawning("white_blue_pup", 0xFFFFFF, 0x87CEEB,
+        WHITE_BLUE_PUP = pup("white_blue_pup", 0xFFFFFF, 0x87CEEB,
                 EntityType.Builder.<WhitebluepupEntity>of(WhitebluepupEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -524,7 +557,7 @@ public class ChangedCreatureModEntities {
                 WhitebluepupEntity::createLatexAttributes);
 
         // 龙变体
-        LATEX_ICE_DRAGON = registerSpawning("latex_ko_qi_ice_dragon", 0x00CED1, 0x48D1CC,
+        LATEX_ICE_DRAGON = dragon("latex_ko_qi_ice_dragon", 0x00CED1, 0x48D1CC,
                 EntityType.Builder.<LatexiceDragonEntity>of(LatexiceDragonEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -532,7 +565,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.8f),
                 AbstractFlyingCapableEntity::createFlyingLatexAttributes);
 
-        LATEX_YUN_XQ_HOT_DRAGON = registerSpawning("latex_yun_xq_hot_dragon", 0xFF4500, 0xFF6347,
+        LATEX_YUN_XQ_HOT_DRAGON = dragon("latex_yun_xq_hot_dragon", 0xFF4500, 0xFF6347,
                 EntityType.Builder.<LatexyunxqhotdragonEntity>of(LatexyunxqhotdragonEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -541,7 +574,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.9f),
                 AbstractFlyingCapableEntity::createFlyingLatexAttributes);
 
-        LATEX_RADIARY_DRAGON = registerSpawning("latex_radiary_dragon", 0xFFDD4F,0xF9CACA,
+        LATEX_RADIARY_DRAGON = dragon("latex_radiary_dragon", 0xFFDD4F, 0xF9CACA,
                 EntityType.Builder.<LatexRadiaryDragonEntity>of(LatexRadiaryDragonEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -550,7 +583,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.45f, 1.425f),
                 LatexRadiaryDragonEntity::createFlyingLatexAttributes);
 
-        LATEX_YUN_XQ_ICE_DRAGON = registerSpawning("latex_yun_xq_ice_dragon", 0x87CEFA, 0xB0E2FF,
+        LATEX_YUN_XQ_ICE_DRAGON = dragon("latex_yun_xq_ice_dragon", 0x87CEFA, 0xB0E2FF,
                 EntityType.Builder.<LatexyunxqicedragonEntity>of(LatexyunxqicedragonEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -558,7 +591,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 2f),
                 AbstractFlyingCapableEntity::createFlyingLatexAttributes);
 
-        LATEX_BLUE_DRAGON = registerSpawning("latex_blue_dragon", 0x1E90FF, 0x4169E1,
+        LATEX_BLUE_DRAGON = dragon("latex_blue_dragon", 0x1E90FF, 0x4169E1,
                 EntityType.Builder.<LatexbluedragonEntity>of(LatexbluedragonEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -566,7 +599,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.6f, 1.8f),
                 AbstractFlyingCapableEntity::createFlyingLatexAttributes);
 
-        LATEX_YUN_QI_ICE_DRAGON = registerSpawning("latex_yun_qi_ice_dragon", 0x00BFFF, 0x87CEEB,
+        LATEX_YUN_QI_ICE_DRAGON = dragon("latex_yun_qi_ice_dragon", 0x00BFFF, 0x87CEEB,
                 EntityType.Builder.<LatexYunQiIceDragonEntity>of(LatexYunQiIceDragonEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -574,13 +607,13 @@ public class ChangedCreatureModEntities {
                         .sized(0.7f, 1.93f),
                 AbstractFlyingCapableEntity::createFlyingLatexAttributes);
 
-        LATEX_DARK_PURPLE_DRAGON_TAUR = registerSpawning("latex_dark_purple_dragon_taur", 0x4B0082, 0x800080,
+        LATEX_DARK_PURPLE_DRAGON_TAUR = taur("latex_dark_purple_dragon_taur", 0x4B0082, 0x800080,
                 EntityType.Builder.<LatexDarkPurpleDragonTaurEntity>of(LatexDarkPurpleDragonTaurEntity::new, MobCategory.MONSTER)
                         .clientTrackingRange(10)
                         .sized(1.6f, 2.5f),
                 LatexDarkPurpleDragonTaurEntity::createLatexAttributes);
 
-        LATEX_DARK_PURPLE_DRAGON = registerSpawning("latex_dark_purple_dragon", 0x483D8B, 0x6A5ACD,
+        LATEX_DARK_PURPLE_DRAGON = dragon("latex_dark_purple_dragon", 0x483D8B, 0x6A5ACD,
                 EntityType.Builder.<DarkPurpleLatexDragonEntity>of(DarkPurpleLatexDragonEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -588,7 +621,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.7f, 1.92f),
                 AbstractFlyingCapableEntity::createFlyingLatexAttributes);
 
-        LATEX_LUO_HONG_EARLY_SPRING_FOX_DRAGON = registerSpawning("latex_luo_hong_early_spring_fox_dragon", 0xADD8E6, 0x87CEEB,
+        LATEX_LUO_HONG_EARLY_SPRING_FOX_DRAGON = dragon("latex_luo_hong_early_spring_fox_dragon", 0xADD8E6, 0x87CEEB,
                 EntityType.Builder.<LatexLuoHongEarlySpringFoxDragonEntity>of(LatexLuoHongEarlySpringFoxDragonEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -597,7 +630,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.48f, 1.52f),
                 LatexLuoHongEarlySpringFoxDragonEntity::createLatexAttributes);
 
-        LATEX_ICE_FIELD_WOLF_DRAGON_BOSS = registerSpawning("latex_ice_field_wolf_dragon_boss", 0x4682B4, 0x5F9EA0,
+        LATEX_ICE_FIELD_WOLF_DRAGON_BOSS = wolf("latex_ice_field_wolf_dragon_boss", 0x4682B4, 0x5F9EA0,
                 EntityType.Builder.<LatexIceFieldWolfDragonBossEntity>of(LatexIceFieldWolfDragonBossEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -606,7 +639,7 @@ public class ChangedCreatureModEntities {
                         .sized(1.0f, 2.5f),
                 LatexIceFieldWolfDragonBossEntity::createBossAttributes);
 
-        LATEX_NIGHT_OWL_DRAGON_BOSS = registerSpawning("latex_night_owl_dragon_boss", 0x2C3E50, 0x34495E,
+        LATEX_NIGHT_OWL_DRAGON_BOSS = dragon("latex_night_owl_dragon_boss", 0x2C3E50, 0x34495E,
                 EntityType.Builder.<LatexNightOwlBossEntity>of(LatexNightOwlBossEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -615,7 +648,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.9f, 2.2f),
                 LatexNightOwlBossEntity::createLatexAttributes);
 
-        LATEX_NIGHT_OWL_DRAGON = registerSpawning("latex_night_owl_dragon", 0x4A6E8B, 0x5D7A9C,
+        LATEX_NIGHT_OWL_DRAGON = dragon("latex_night_owl_dragon", 0x4A6E8B, 0x5D7A9C,
                 EntityType.Builder.<LatexNightOwlEntity>of(LatexNightOwlEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -624,7 +657,7 @@ public class ChangedCreatureModEntities {
                         .sized(0.7f, 1.92f),
                 AbstractFlyingCapableEntity::createFlyingLatexAttributes);
 
-        LATEX_IQ_GOLD_DRAGON = registerSpawning("latex_iq_gold_dragon", 0xFFD700, 0xDAA520,
+        LATEX_IQ_GOLD_DRAGON = dragon("latex_iq_gold_dragon", 0xFFD700, 0xDAA520,
                 EntityType.Builder.<LatexIqGoldDragonEntity>of(LatexIqGoldDragonEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -633,7 +666,7 @@ public class ChangedCreatureModEntities {
                 AbstractFlyingCapableEntity::createFlyingLatexAttributes);
 
         // 其他变体
-        INK_SUGER_PUP = registerSpawning("ink_suger_pup", 0x000000, 0x333333,
+        INK_SUGER_PUP = pup("ink_suger_pup", 0x000000, 0x333333,
                 EntityType.Builder.<InksugerEntity>of(InksugerEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
@@ -675,8 +708,67 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(1)
-                        .sized(0.5f*1.5F, 0.6f*1.5F));
+                        .sized(0.5f * 1.5F, 0.6f * 1.5F));
+    }
 
+    private static <T extends ChangedEntity> RegistryObject<EntityType<T>> wolf(String name, int eggBack, int eggHighlight, EntityType.Builder<T> builder, Supplier<AttributeSupplier.Builder> attributes) {
+        var entityType = registerSpawning(name, eggBack, eggHighlight, builder, attributes);
+        wolfRegistry.add(entityType);
+        return entityType;
+    }
+
+    private static <T extends ChangedEntity> RegistryObject<EntityType<T>> protogen(String name, int eggBack, int eggHighlight, EntityType.Builder<T> builder, Supplier<AttributeSupplier.Builder> attributes) {
+        var entityType = registerSpawning(name, eggBack, eggHighlight, builder, attributes);
+        protogenRegistry.add(entityType);
+        return entityType;
+    }
+
+    private static <T extends ChangedEntity> RegistryObject<EntityType<T>> fox(String name, int eggBack, int eggHighlight, EntityType.Builder<T> builder, Supplier<AttributeSupplier.Builder> attributes) {
+        var entityType = registerSpawning(name, eggBack, eggHighlight, builder, attributes);
+        foxRegistry.add(entityType);
+        return entityType;
+    }
+
+    private static <T extends ChangedEntity> RegistryObject<EntityType<T>> dragon(String name, int eggBack, int eggHighlight, EntityType.Builder<T> builder, Supplier<AttributeSupplier.Builder> attributes) {
+        var entityType = registerSpawning(name, eggBack, eggHighlight, builder, attributes);
+        dragonRegistry.add(entityType);
+        return entityType;
+    }
+
+    private static <T extends ChangedEntity> RegistryObject<EntityType<T>> pup(String name, int eggBack, int eggHighlight, EntityType.Builder<T> builder, Supplier<AttributeSupplier.Builder> attributes) {
+        var entityType = registerSpawning(name, eggBack, eggHighlight, builder, attributes);
+        pupRegistry.add(entityType);
+        return entityType;
+    }
+
+    private static <T extends ChangedEntity> RegistryObject<EntityType<T>> shark(String name, int eggBack, int eggHighlight, EntityType.Builder<T> builder, Supplier<AttributeSupplier.Builder> attributes) {
+        var entityType = registerSpawning(name, eggBack, eggHighlight, builder, attributes);
+        sharkRegistry.add(entityType);
+        return entityType;
+    }
+
+    private static <T extends ChangedEntity> RegistryObject<EntityType<T>> shark(
+            String name,
+            int eggBack,
+            int eggHighlight,
+            EntityType.Builder<T> builder,
+            Supplier<AttributeSupplier.Builder> attributes,
+            int requiredWaterHeight) {
+        var entityType = registerAquaticSpawning(name, eggBack, eggHighlight, builder, attributes, requiredWaterHeight);
+        sharkRegistry.add(entityType);
+        return entityType;
+    }
+
+    private static <T extends ChangedEntity> RegistryObject<EntityType<T>> cat(String name, int eggBack, int eggHighlight, EntityType.Builder<T> builder, Supplier<AttributeSupplier.Builder> attributes) {
+        var entityType = registerSpawning(name, eggBack, eggHighlight, builder, attributes);
+        catRegistry.add(entityType);
+        return entityType;
+    }
+
+    private static <T extends ChangedEntity> RegistryObject<EntityType<T>> taur(String name, int eggBack, int eggHighlight, EntityType.Builder<T> builder, Supplier<AttributeSupplier.Builder> attributes) {
+        var entityType = registerSpawning(name, eggBack, eggHighlight, builder, attributes);
+        taurRegistry.add(entityType);
+        return entityType;
     }
 
     /**
@@ -872,5 +964,37 @@ public class ChangedCreatureModEntities {
         );
         event.put(NIGHTMARE_SHADE.get(), NightmareShadeEntity.createAttributes().build());
         event.put(NIGHTMARE_CRYSTAL.get(), NightmareCrystalEntity.createAttributes().build());
+    }
+
+    public static List<RegistryObject<? extends EntityType<?>>> getWolfRegistry() {
+        return wolfRegistry;
+    }
+
+    public static List<RegistryObject<? extends EntityType<?>>> getFoxRegistry() {
+        return foxRegistry;
+    }
+
+    public static List<RegistryObject<? extends EntityType<?>>> getSharkRegistry() {
+        return sharkRegistry;
+    }
+
+    public static List<RegistryObject<? extends EntityType<?>>> getPupRegistry() {
+        return pupRegistry;
+    }
+
+    public static List<RegistryObject<? extends EntityType<?>>> getDragonRegistry() {
+        return dragonRegistry;
+    }
+
+    public static List<RegistryObject<? extends EntityType<?>>> getProtogenRegistry() {
+        return protogenRegistry;
+    }
+
+    public static List<RegistryObject<? extends EntityType<?>>> getCatRegistry() {
+        return catRegistry;
+    }
+
+    public static List<RegistryObject<? extends EntityType<?>>> getTaurRegistry() {
+        return taurRegistry;
     }
 }

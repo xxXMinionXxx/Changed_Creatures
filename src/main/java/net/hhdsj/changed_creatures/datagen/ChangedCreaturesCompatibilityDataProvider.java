@@ -109,11 +109,7 @@ public class ChangedCreaturesCompatibilityDataProvider implements DataProvider {
             ChangedCreatureModEntities.LATEX_CYAN_PROTOGEN
     );
 
-    private static final List<RegistryObject<? extends EntityType<?>>> PARTIAL_LATEX_ENTITIES = List.of(
-            ChangedCreatureModEntities.INK_SUGER_PUP,
-            ChangedCreatureModEntities.BLACK_PUP_MALE,
-            ChangedCreatureModEntities.WHITE_BLUE_PUP
-    );
+    private static final List<RegistryObject<? extends EntityType<?>>> PARTIAL_LATEX_ENTITIES = ChangedCreatureModEntities.getPupRegistry();
 
     private final PackOutput output;
 

@@ -19,6 +19,8 @@ import net.hhdsj.changed_creatures.client.renderer.fox.*;
 import net.hhdsj.changed_creatures.client.renderer.owl.boss.LatexNightOwlBossRenderer;
 import net.hhdsj.changed_creatures.client.renderer.owl.boss.LatexNightOwlRenderer;
 import net.hhdsj.changed_creatures.client.renderer.projectile.*;
+import net.hhdsj.changed_creatures.client.renderer.protogen.DeepSeaFrostScaleProtogenDragonRenderer;
+import net.hhdsj.changed_creatures.client.renderer.protogen.EmberProtogenDragonRenderer;
 import net.hhdsj.changed_creatures.client.renderer.protogen.LatexCyanProtogenRenderer;
 import net.hhdsj.changed_creatures.client.renderer.protogen.ProtogenNyxarixRenderer;
 import net.hhdsj.changed_creatures.client.renderer.pup.BlackPupMaleRenderer;
@@ -34,6 +36,7 @@ import net.hhdsj.changed_creatures.client.renderer.wolf.*;
 import net.hhdsj.changed_creatures.client.renderer.wolf_dragon.LatexIceFieldWolfDragonRenderer;
 import net.hhdsj.changed_creatures.client.renderer.wolf_dragon.LatexXuanJinWolfDragonRenderer;
 import net.hhdsj.changed_creatures.client.renderer.wolf_dragon.boss.LatexIceFieldWolfDragonBossRenderer;
+import net.hhdsj.changed_creatures.entity.protogen.EmberProtogenEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -98,6 +101,8 @@ public class ChangedCreatureModEntityRenderers {
 		// protogen
 		event.registerEntityRenderer(ChangedCreatureModEntities.LATEX_CYAN_PROTOGEN.get(), LatexCyanProtogenRenderer::new);
 		event.registerEntityRenderer(ChangedCreatureModEntities.PROTOGEN_NYXARIX.get(), ProtogenNyxarixRenderer::new);
+		event.registerEntityRenderer(ChangedCreatureModEntities.DEEP_SEA_FROST_SCALE_DRAGON.get(), DeepSeaFrostScaleProtogenDragonRenderer::new);
+		event.registerEntityRenderer(ChangedCreatureModEntities.EMBER_PROTOGEN_DRAGON.get(), EmberProtogenDragonRenderer::new);
 
 		// pup
 		event.registerEntityRenderer(ChangedCreatureModEntities.BLACK_PUP_MALE.get(), BlackPupMaleRenderer::new);

@@ -73,6 +73,7 @@ public class LatexCyanProtogenEntity extends ChangedEntity {
         if (target instanceof Player player) {
             ProcessTransfur.setPlayerTransfurVariant(player,this.getTransfurVariant(LatexAssimilationDecision.Method.ABSORPTION),TransfurCause.FACE_HAZARD);
             this.setTarget(null);
+            this.discard();
             return false;
         }
         super.doHurtTarget(target);

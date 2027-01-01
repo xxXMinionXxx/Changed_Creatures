@@ -1,24 +1,15 @@
 package net.hhdsj.changed_creatures.client.renderer.animate;
 
-import net.hhdsj.changed_creatures.client.renderer.animate.wing.DragonOnlyRootWingCreativeFlyAnimator;
-import net.hhdsj.changed_creatures.client.renderer.animate.wing.DragonOnlyRootWingFallFlyAnimator;
-import net.hhdsj.changed_creatures.client.renderer.animate.wing.DragonOnlyRootWingInitAnimator;
-import net.hhdsj.changed_creatures.client.renderer.animate.wing.FrostScaleDragonTaurWingInitAnimator;
+import net.hhdsj.changed_creatures.client.renderer.animate.wing.*;
 import net.ltxprogrammer.changed.client.renderer.animate.AnimatorPresets;
 import net.ltxprogrammer.changed.client.renderer.animate.HumanoidAnimator;
-import net.ltxprogrammer.changed.client.renderer.animate.arm.ArmBobAnimator;
-import net.ltxprogrammer.changed.client.renderer.animate.arm.ArmRideAnimator;
-import net.ltxprogrammer.changed.client.renderer.animate.arm.ArmSwimAnimator;
-import net.ltxprogrammer.changed.client.renderer.animate.arm.DoubleArmBobAnimator;
+import net.ltxprogrammer.changed.client.renderer.animate.arm.*;
 import net.ltxprogrammer.changed.client.renderer.animate.bipedal.DragonBipedalCreativeFlyAnimator;
 import net.ltxprogrammer.changed.client.renderer.animate.camera.DragonCameraCreativeFlyAnimator;
 import net.ltxprogrammer.changed.client.renderer.animate.tail.DragonTailCreativeFlyAnimator;
 import net.ltxprogrammer.changed.client.renderer.animate.upperbody.DragonHeadCreativeFlyAnimator;
 import net.ltxprogrammer.changed.client.renderer.animate.upperbody.DragonHeadInitAnimator;
 import net.ltxprogrammer.changed.client.renderer.animate.upperbody.WolfHeadInitAnimator;
-import net.ltxprogrammer.changed.client.renderer.animate.wing.DragonWingCreativeFlyAnimator;
-import net.ltxprogrammer.changed.client.renderer.animate.wing.DragonWingFallFlyAnimator;
-import net.ltxprogrammer.changed.client.renderer.animate.wing.DragonWingInitAnimator;
 import net.ltxprogrammer.changed.client.renderer.model.AdvancedHumanoidModel;
 import net.ltxprogrammer.changed.entity.ChangedEntity;
 import net.minecraft.client.model.geom.ModelPart;
@@ -27,8 +18,8 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 import java.util.function.Consumer;
 
-public class GoodBlockAnimatorPresets extends AnimatorPresets {
-    public GoodBlockAnimatorPresets() {
+public class ChangedCreaturesAnimatorPresets extends AnimatorPresets {
+    public ChangedCreaturesAnimatorPresets() {
 
     }
 
@@ -203,6 +194,32 @@ public class GoodBlockAnimatorPresets extends AnimatorPresets {
                 .addAnimator(new DragonOnlyRootWingInitAnimator<>(leftWingRoot, rightWingRoot))
                 .addAnimator(new DragonOnlyRootWingCreativeFlyAnimator<>(leftWingRoot, rightWingRoot))
                 .addAnimator(new DragonOnlyRootWingFallFlyAnimator<>(leftWingRoot, rightWingRoot));
+    }
+
+    public static <T extends ChangedEntity, M extends AdvancedHumanoidModel<T>> Consumer<HumanoidAnimator<T, M>> protogenArmWingLike(
+            ModelPart head, ModelPart torso, ModelPart leftArm, ModelPart rightArm,
+            ModelPart tail, List<ModelPart> tailJoints, ModelPart leftLeg,
+            ModelPart leftLegLower, ModelPart leftFoot, ModelPart leftPad,
+            ModelPart rightLeg, ModelPart rightLegLower, ModelPart rightFoot, ModelPart rightPad,
+            ModelPart leftWing, ModelPart leftPart0, ModelPart leftPart, ModelPart leftPart1,
+            ModelPart rightWing, ModelPart rightPart0, ModelPart rightPart, ModelPart rightPart1) {
+        return (animator) -> {
+            animator.addPreset(dragonBipedal(leftLeg, leftLegLower, leftFoot, leftPad, rightLeg, rightLegLower, rightFoot, rightPad));
+            animator.addPreset(birdUpperBody(head, torso, leftArm, rightArm));
+            animator.addPreset(dragonTail(tail, tailJoints));
+            animator.addAnimator(new DragonBipedalCreativeFlyAnimator<>(leftLeg, leftLegLower, leftFoot, leftPad, rightLeg, rightLegLower, rightFoot, rightPad));
+            animator.addAnimator(new DragonTailCreativeFlyAnimator<>(tail, tailJoints));
+            animator.addAnimator(new DragonHeadCreativeFlyAnimator<>(head));
+            animator.addAnimator(new DragonHeadInitAnimator<>(head));
+            animator.addAnimator(new BirdArmGlideAnimator<>(leftArm, rightArm));
+            animator.addAnimator(new ArmSwimAnimator<>(leftArm, rightArm));
+            animator.addAnimator(new ArmBobAnimator<>(leftArm, rightArm));
+            animator.addAnimator(new ArmRideAnimator<>(leftArm, rightArm));
+            animator.addAnimator(new HandWingInitAnimator<>(leftWing, leftPart0,leftPart,leftPart1, rightWing, rightPart0,rightPart,rightPart1));
+            animator.addAnimator(new ArmWingCreativeFlyAnimator<>(leftWing, leftPart0,leftPart,leftPart1, rightWing, rightPart0,rightPart,rightPart1));
+            animator.addAnimator(new ArmWingCreativeFlyAnimator<>(leftWing, leftPart0,leftPart,leftPart1, rightWing, rightPart0,rightPart,rightPart1));
+            animator.addCameraAnimator(new DragonCameraCreativeFlyAnimator<>());
+        };
     }
 
 

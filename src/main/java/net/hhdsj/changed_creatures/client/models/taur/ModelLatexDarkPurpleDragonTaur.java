@@ -3,7 +3,7 @@ package net.hhdsj.changed_creatures.client.models.taur;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.hhdsj.changed_creatures.ChangedCreature;
-import net.hhdsj.changed_creatures.client.renderer.animate.GoodBlockAnimatorPresets;
+import net.hhdsj.changed_creatures.client.renderer.animate.ChangedCreaturesAnimatorPresets;
 import net.hhdsj.changed_creatures.entity.taur.LatexDarkPurpleDragonTaurEntity;
 import net.ltxprogrammer.changed.client.renderer.animate.HumanoidAnimator;
 import net.ltxprogrammer.changed.client.renderer.model.LowerTorsoedModel;
@@ -70,7 +70,7 @@ public class ModelLatexDarkPurpleDragonTaur extends AdvancedHumanoidModel<LatexD
         var leftWingRoot = LeftWing.getChild("leftWingRoot");
         var rightWingRoot = RightWing.getChild("rightWingRoot");
 
-        animator = HumanoidAnimator.of(this).addPreset(GoodBlockAnimatorPresets.dragontaurLike(
+        animator = HumanoidAnimator.of(this).addPreset(ChangedCreaturesAnimatorPresets.dragontaurLike(
                         Head, Head.getChild("LeftEar"), Head.getChild("RightEar"),
                         Torso, LeftArm, RightArm,
                         LowerTorso, FrontLeftLeg,

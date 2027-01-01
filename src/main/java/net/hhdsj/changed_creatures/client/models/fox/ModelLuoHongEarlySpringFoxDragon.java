@@ -1,7 +1,7 @@
 package net.hhdsj.changed_creatures.client.models.fox;
 
 import net.hhdsj.changed_creatures.ChangedCreature;
-import net.hhdsj.changed_creatures.client.renderer.animate.GoodBlockAnimatorPresets;
+import net.hhdsj.changed_creatures.client.renderer.animate.ChangedCreaturesAnimatorPresets;
 import net.hhdsj.changed_creatures.entity.fox.LatexLuoHongEarlySpringFoxDragonEntity;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -70,7 +70,7 @@ public class ModelLuoHongEarlySpringFoxDragon extends AdvancedHumanoidModel<Late
         var rightWingRoot = RightWing.getChild("rightWingRoot");
 
         animator = HumanoidAnimator.of(this).hipOffset(-1.5f)
-                .addPreset(GoodBlockAnimatorPresets.WingedWolfDragonLike(
+                .addPreset(ChangedCreaturesAnimatorPresets.WingedWolfDragonLike(
                         Head, Torso, LeftArm, RightArm,
                         Tail, List.of(tailPrimary, tailSecondary, tailTertiary),
                         LeftLeg, leftLowerLeg, leftFoot, leftFoot.getChild("LeftPad"), RightLeg, rightLowerLeg, rightFoot, rightFoot.getChild("RightPad"),
