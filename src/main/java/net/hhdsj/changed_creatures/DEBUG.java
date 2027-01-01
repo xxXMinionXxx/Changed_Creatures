@@ -18,6 +18,9 @@ public class DEBUG {
     public static float wingY = 0;
     public static float wingZ = 0;
     public static float wingX = 0;
+    public static float armY = 0;
+    public static float armX = 0;
+    public static float armZ = 0;
     private static final boolean DEBUG = true;
     private static final int RADIUS = 6;
 
@@ -50,18 +53,28 @@ public class DEBUG {
 
     /** 纯客户端的测试命令：只改渲染参数 */
     private static void handleClientSide(String msg) {
-        if ("testy+".equals(msg)) wingY += 0.1f;
-        if ("testy-".equals(msg)) wingY -= 0.1f;
-        if ("testz+".equals(msg)) wingZ += 0.1f;
-        if ("testz-".equals(msg)) wingZ -= 0.1f;
-        if ("testx+".equals(msg)) wingX += 0.1f;
-        if ("testx-".equals(msg)) wingX -= 0.1f;
+        if ("testy+".equals(msg)) wingY += 45f;
+        if ("testy-".equals(msg)) wingY -= 45f;
+        if ("testz+".equals(msg)) wingZ += 45f;
+        if ("testz-".equals(msg)) wingZ -= 45f;
+        if ("testx+".equals(msg)) wingX += 45f;
+        if ("testx-".equals(msg)) wingX -= 45f;
+        if ("test0y+".equals(msg)) armY += 45f;
+        if ("test0y-".equals(msg)) armY -= 45f;
+        if ("test0z+".equals(msg)) armZ += 45f;
+        if ("test0z-".equals(msg)) armZ -= 45f;
+        if ("test0x+".equals(msg)) armX += 45f;
+        if ("test0x-".equals(msg)) armX -= 45f;
         if ("test-r".equals(msg)) {
             wingX = 0f;
             wingY = 0f;
             wingZ = 0f;
+            armX = 0f;
+            armY = 0f;
+            armZ = 0f;
         }
-
+        System.out.println("[Client] armX=" + armX + ", armY=" + armY +", wingZ=" + armZ);
+        System.out.println("[Client] wingX=" + wingX + ", wingY=" + wingY +", wingZ=" + wingZ);
         if (msg.startsWith("test2") || msg.startsWith("test3")) {
             System.out.println("[Client] wingX=" + wingX + ", wingY=" + wingY +", wingZ=" + wingZ);
         }

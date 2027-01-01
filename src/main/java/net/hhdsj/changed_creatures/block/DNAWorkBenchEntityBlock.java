@@ -27,13 +27,23 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class DNAWorkBenchEntityBlock extends BlockEntity implements MenuProvider {
+    public static final int MODE_FUSION = 0;
+    public static final int MODE_MUTATION = 1;
     private int workTime = 0;
     private int maxWorkTime = 3200;
+    private int workMode = MODE_FUSION;
 
     public int getWorkTime() { return workTime; }
     public int getMaxWorkTime() { return maxWorkTime; }
     public void setWorkTime(int t) { this.workTime = t; }
     public void setMaxWorkTime(int t) { this.maxWorkTime = t; }
+    public int getWorkMode() { return workMode; }
+
+    public void toggleWorkMode() {
+        workMode = workMode == MODE_FUSION ? MODE_MUTATION : MODE_FUSION;
+        workTime = 0;
+        setChanged();
+    }
 
     private final ItemStackHandler itemHandler = new ItemStackHandler(4) {
         @Override
@@ -43,8 +53,8 @@ public class DNAWorkBenchEntityBlock extends BlockEntity implements MenuProvider
 
         @Override
         public boolean isItemValid(int slot, @NotNull ItemStack stack) {
-            if (slot == 2)  return false;
-            return super.isItemValid(slot, stack);
+            return (slot == 0 || slot == 1)
+                    && stack.is(ChangedCreatureModItems.LATEX_BASE_ITEM.get());
         }
     };
 
@@ -68,7 +78,7 @@ public class DNAWorkBenchEntityBlock extends BlockEntity implements MenuProvider
         }
 
         ItemStack byproduct = new ItemStack(ChangedCreatureModItems.LATEX_BASE_ITEM.get());
-        int capacity = DNAUtil.hasVariant(byproduct) ? 4 : 16;
+        int capacity = byproduct.getMaxStackSize();
 
         // 副产物槽
         if (!output1.isEmpty()) {
@@ -83,7 +93,7 @@ public class DNAWorkBenchEntityBlock extends BlockEntity implements MenuProvider
         }
 
         // 输入合法性
-        if (!isValidPair(input0, input1)) {
+        if (!isValidPair(input0, input1, be.workMode)) {
             be.workTime = 0;
             return;
         }
@@ -96,23 +106,23 @@ public class DNAWorkBenchEntityBlock extends BlockEntity implements MenuProvider
         }
 
         // 合成
-        String variant = DNAUtil.getVariantId(input0);
-
-        ItemStack child = new ItemStack(ChangedCreatureModItems.LATEX_BASE_ITEM.get());
-        DNAUtil.inheritDnaPairs(input0, input1, child, level.getRandom());
-        DNAUtil.setVariant(child, variant);
-        System.out.println(DNAUtil.loadDnaPairs(child));
-        handler.setStackInSlot(2, child);
-        ItemStack remainder = handler.insertItem(3, byproduct, false);
-        if (be.workTime >= be.maxWorkTime) {
-            System.out.println("craft attempt: in0=" + input0 + " in1=" + input1
-                    + " out1=" + output1 + " valid=" + isValidPair(input0, input1));
+        ItemStack child;
+        if (be.workMode == MODE_FUSION) {
+            child = new ItemStack(ChangedCreatureModItems.LATEX_BASE_ITEM.get());
+            DNAUtil.inheritDnaPairs(input0, input1, child, level.getRandom());
+            DNAUtil.setVariant(child, DNAUtil.getVariantId(input0));
+        } else {
+            child = input0.copy();
+            child.setCount(1);
+            DNAUtil.mutateDnaPairs(child, level.getRandom(), 0.005f, 0.01f);
         }
-        System.out.println("Remainder:" + remainder.isEmpty());
-        if (!remainder.isEmpty()) {
-            handler.setStackInSlot(2, ItemStack.EMPTY);
-            be.workTime = 0;
-            return;
+        handler.setStackInSlot(2, child);
+        if (output1.isEmpty()) {
+            handler.setStackInSlot(3, byproduct);
+        } else {
+            ItemStack updatedByproduct = output1.copy();
+            updatedByproduct.grow(1);
+            handler.setStackInSlot(3, updatedByproduct);
         }
 
         handler.extractItem(0, 1, false);
@@ -122,13 +132,15 @@ public class DNAWorkBenchEntityBlock extends BlockEntity implements MenuProvider
         be.setChanged();
     }
 
-    private static boolean isValidPair(ItemStack a, ItemStack b) {
+    private static boolean isValidPair(ItemStack a, ItemStack b, int mode) {
         if (a.isEmpty() || b.isEmpty()) return false;
         if (a.getItem() != ChangedCreatureModItems.LATEX_BASE_ITEM.get()) return false;
         if (b.getItem() != ChangedCreatureModItems.LATEX_BASE_ITEM.get()) return false;
         String va = DNAUtil.getVariantId(a);
         String vb = DNAUtil.getVariantId(b);
-        return va != null && !va.isEmpty() && va.equals(vb);
+        if (va == null || vb == null) return false;
+        if (mode == MODE_MUTATION) return DNAUtil.hasDnaPairs(a);
+        return mode == MODE_FUSION && va.equals(vb);
     }
 
     @Override
@@ -143,13 +155,22 @@ public class DNAWorkBenchEntityBlock extends BlockEntity implements MenuProvider
         buf.writeBlockPos(this.worldPosition);
         return new DNAWorkbenchMenu(id, inv, buf, new ContainerData() {
             @Override public int get(int i) {
-                return i == DNAWorkbenchMenu.DATA_WORK_TIME ? workTime : maxWorkTime;
+                return switch (i) {
+                    case DNAWorkbenchMenu.DATA_WORK_TIME -> workTime;
+                    case DNAWorkbenchMenu.DATA_MAX_WORK_TIME -> maxWorkTime;
+                    case DNAWorkbenchMenu.DATA_WORK_MODE -> workMode;
+                    default -> 0;
+                };
             }
             @Override public void set(int i, int v) {
-                if (i == DNAWorkbenchMenu.DATA_WORK_TIME) workTime = v;
-                else maxWorkTime = v;
+                switch (i) {
+                    case DNAWorkbenchMenu.DATA_WORK_TIME -> workTime = v;
+                    case DNAWorkbenchMenu.DATA_MAX_WORK_TIME -> maxWorkTime = v;
+                    case DNAWorkbenchMenu.DATA_WORK_MODE ->
+                            workMode = v == MODE_MUTATION ? MODE_MUTATION : MODE_FUSION;
+                }
             }
-            @Override public int getCount() { return 2; }
+            @Override public int getCount() { return 3; }
         }, this);
     }
 
@@ -173,6 +194,7 @@ public class DNAWorkBenchEntityBlock extends BlockEntity implements MenuProvider
         tag.put("inventory", itemHandler.serializeNBT());
         tag.putInt("workTime", workTime);
         tag.putInt("maxWorkTime", maxWorkTime);
+        tag.putInt("workMode", workMode);
     }
 
     @Override
@@ -183,6 +205,7 @@ public class DNAWorkBenchEntityBlock extends BlockEntity implements MenuProvider
         }
         workTime = tag.getInt("workTime");
         maxWorkTime = tag.getInt("maxWorkTime");
+        workMode = tag.getInt("workMode") == MODE_MUTATION ? MODE_MUTATION : MODE_FUSION;
     }
 
     public ItemStackHandler getItemHandler() {

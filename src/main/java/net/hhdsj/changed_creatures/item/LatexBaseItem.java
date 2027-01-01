@@ -3,7 +3,6 @@ package net.hhdsj.changed_creatures.item;
 import net.hhdsj.changed_creatures.util.DNAUtil;
 import net.ltxprogrammer.changed.entity.variant.TransfurVariant;
 import net.ltxprogrammer.changed.init.ChangedRegistry;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -17,9 +16,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class LatexBaseItem extends Item {
-
-    // ======== NBT 键 ========
-    private static final String NBT_FORM_VARIANT   = "form_variant";
 
     public LatexBaseItem() {
         super(new Properties().rarity(Rarity.RARE));
@@ -39,8 +35,9 @@ public class LatexBaseItem extends Item {
         if (variantDescId != null) {
             list.add(Component.translatable("item.changed_creatures.latex_mug.show4",
                     Component.translatable(variantDescId)));
-            for (int i=0;i<DNAUtil.loadDnaPairs(itemstack).size();i++) {
-                list.add(Component.nullToEmpty("DNA序列" + i + ": " + DNAUtil.loadDnaPairs(itemstack).get(i)));
+            List<String> dnaPairs = DNAUtil.loadDnaPairs(itemstack);
+            for (int i = 0; i < dnaPairs.size(); i++) {
+                list.add(Component.nullToEmpty("DNA序列" + i + ": " + dnaPairs.get(i)));
             }
 
         } else {
@@ -50,20 +47,11 @@ public class LatexBaseItem extends Item {
 
     // ======== 形态（variant）读写 ========
     public static void setVariant(ItemStack stack, @Nullable String variantId) {
-        CompoundTag tag = stack.getOrCreateTag();
-        if (variantId == null || variantId.isEmpty()) {
-            tag.remove(NBT_FORM_VARIANT);
-            if (tag.isEmpty()) stack.setTag(null);
-        } else {
-            tag.putString(NBT_FORM_VARIANT, variantId);
-        }
+        DNAUtil.setVariant(stack, variantId);
     }
 
     public static String getVariantId(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
-        if (tag == null || !tag.contains(NBT_FORM_VARIANT)) return null;
-        String v = tag.getString(NBT_FORM_VARIANT);
-        return v.isEmpty() ? null : v;
+        return DNAUtil.getVariantId(stack);
     }
 
     public static boolean hasVariant(ItemStack stack) {

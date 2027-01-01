@@ -28,6 +28,8 @@ import java.util.function.Supplier;
 public class DNAWorkbenchMenu extends AbstractContainerMenu implements Supplier<Map<Integer, Slot>> {
     public static final int DATA_WORK_TIME = 0;
     public static final int DATA_MAX_WORK_TIME = 1;
+    public static final int DATA_WORK_MODE = 2;
+    public static final int BUTTON_TOGGLE_MODE = 0;
 
     public final static HashMap<String, Object> guistate = new HashMap<>();
     public final Level world;
@@ -40,7 +42,7 @@ public class DNAWorkbenchMenu extends AbstractContainerMenu implements Supplier<
     private BlockEntity boundBlockEntity;
 
     public DNAWorkbenchMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
-        this(id, inv, extraData, new SimpleContainerData(2), null);
+        this(id, inv, extraData, new SimpleContainerData(3), null);
     }
 
     public DNAWorkbenchMenu(int id, Inventory inv, FriendlyByteBuf extraData,
@@ -84,8 +86,19 @@ public class DNAWorkbenchMenu extends AbstractContainerMenu implements Supplier<
 
     public int getWorkTime() { return data.get(DATA_WORK_TIME); }
     public int getMaxWorkTime() { return Math.max(1, data.get(DATA_MAX_WORK_TIME)); }
+    public int getWorkMode() { return data.get(DATA_WORK_MODE); }
     public float getProgress() {
         return Mth.clamp((float) getWorkTime() / (float) getMaxWorkTime(), 0f, 1f);
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (id != BUTTON_TOGGLE_MODE || !stillValid(player)
+                || !(boundBlockEntity instanceof DNAWorkBenchEntityBlock workbench)) {
+            return false;
+        }
+        workbench.toggleWorkMode();
+        return true;
     }
 
     @Override

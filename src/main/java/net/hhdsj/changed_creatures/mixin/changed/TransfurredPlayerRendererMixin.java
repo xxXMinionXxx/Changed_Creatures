@@ -1,7 +1,6 @@
 package net.hhdsj.changed_creatures.mixin.changed;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import net.hhdsj.changed_creatures.DEBUG;
 import net.hhdsj.changed_creatures.init.ChangedCreatureModTransfurVariants;
 import net.ltxprogrammer.changed.client.renderer.TransfurredPlayerRenderer;
 import net.ltxprogrammer.changed.process.ProcessTransfur;
@@ -16,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @OnlyIn(Dist.CLIENT)
-@Mixin(TransfurredPlayerRenderer.class)
+@Mixin(value = TransfurredPlayerRenderer.class,remap = false)
 public class TransfurredPlayerRendererMixin {
     @ModifyArg(
             method = "renderHand*",
@@ -42,13 +41,13 @@ public class TransfurredPlayerRendererMixin {
         float rollOffset;
 
         if (hand == HumanoidArm.RIGHT) {
-            yawOffset = DEBUG.wingY;
-            pitchOffset = DEBUG.wingX;
-            rollOffset = DEBUG.wingZ;
+            yawOffset = 0F;
+            pitchOffset = 0F;
+            rollOffset = 0F;
         } else {
-            yawOffset = DEBUG.wingY;
-            pitchOffset = DEBUG.wingX;
-            rollOffset = DEBUG.wingZ;
+            yawOffset = 0F;
+            pitchOffset = 0F;
+            rollOffset = 0F;
         }
 
         return PartPose.offsetAndRotation(

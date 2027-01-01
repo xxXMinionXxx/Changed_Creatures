@@ -2,9 +2,11 @@ package net.hhdsj.changed_creatures.client.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.hhdsj.changed_creatures.ChangedCreature;
+import net.hhdsj.changed_creatures.block.DNAWorkBenchEntityBlock;
 import net.hhdsj.changed_creatures.util.GuiUtil;
 import net.hhdsj.changed_creatures.world.inventory.DNAWorkbenchMenu;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -25,6 +27,7 @@ public class DNAWorkbenchScreen extends AbstractContainerScreen<DNAWorkbenchMenu
     private final Level world;
     private final int x, y, z;
     private final Player entity;
+    private Button modeButton;
 
     public DNAWorkbenchScreen(DNAWorkbenchMenu container, Inventory inventory, Component text) {
         super(container, inventory, text);
@@ -44,6 +47,7 @@ public class DNAWorkbenchScreen extends AbstractContainerScreen<DNAWorkbenchMenu
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
+        updateModeButton();
         this.renderBackground(guiGraphics);
         super.render(guiGraphics, mouseX, mouseY, partialTicks);
         this.renderTooltip(guiGraphics, mouseX, mouseY);
@@ -82,10 +86,27 @@ public class DNAWorkbenchScreen extends AbstractContainerScreen<DNAWorkbenchMenu
     @Override
     public void containerTick() {
         super.containerTick();
+        updateModeButton();
     }
 
     @Override
     public void init() {
         super.init();
+        modeButton = Button.builder(Component.empty(), button -> {
+            if (this.minecraft != null && this.minecraft.gameMode != null) {
+                this.minecraft.gameMode.handleInventoryButtonClick(
+                        this.menu.containerId, DNAWorkbenchMenu.BUTTON_TOGGLE_MODE);
+            }
+        }).bounds(this.leftPos + 120, this.topPos + 11, 54, 18).build();
+        this.addRenderableWidget(modeButton);
+        updateModeButton();
+    }
+
+    private void updateModeButton() {
+        if (modeButton == null) return;
+        String translationKey = this.menu.getWorkMode() == DNAWorkBenchEntityBlock.MODE_MUTATION
+                ? "gui.changed_creatures.dna_workbench.mode.mutation"
+                : "gui.changed_creatures.dna_workbench.mode.fusion";
+        modeButton.setMessage(Component.translatable(translationKey));
     }
 }

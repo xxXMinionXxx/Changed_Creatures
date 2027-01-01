@@ -73,17 +73,13 @@ public class DNAUtil {
         if (root == null || !root.contains(NBT_FORM_DNA_PAIRS, Tag.TAG_COMPOUND)) return "";
         CompoundTag dna = root.getCompound(NBT_FORM_DNA_PAIRS);
         String key = DNA_KEY_PREFIX + index;
-        return dna.contains(key, Tag.TAG_STRING) ? dna.getString(key) : "";
+        String pair = dna.contains(key, Tag.TAG_STRING) ? dna.getString(key) : "";
+        return DNA_PAIRS.contains(pair) ? pair : "";
     }
 
     // 遗传：父 → 子
     public static void inheritDnaPairs(ItemStack parent, ItemStack child) {
-        CompoundTag from = parent.getTag();
-        if (from != null && from.contains(NBT_FORM_DNA_PAIRS, Tag.TAG_COMPOUND)) {
-            child.getOrCreateTag().put(NBT_FORM_DNA_PAIRS,
-                    from.getCompound(NBT_FORM_DNA_PAIRS).copy());
-        }
-        cleanEmptyDna(child);
+        saveDnaPairs(child, loadDnaPairs(parent));
     }
 
     // 遗传：双亲混合
@@ -100,10 +96,22 @@ public class DNAUtil {
 
     // 变异
     public static void mutateDnaPairs(ItemStack stack, RandomSource random, float mutationChance) {
+        mutateDnaPairs(stack, random, mutationChance, mutationChance);
+    }
+
+    public static void mutateDnaPairs(ItemStack stack, RandomSource random,
+                                      float minMutationChance, float maxMutationChance) {
+        float minChance = Mth.clamp(Math.min(minMutationChance, maxMutationChance), 0f, 1f);
+        float maxChance = Mth.clamp(Math.max(minMutationChance, maxMutationChance), 0f, 1f);
         List<String> dna = loadDnaPairs(stack);
         for (int i = 0; i < DNA_SLOT_COUNT; i++) {
-            if (random.nextFloat() < mutationChance) {
-                dna.set(i, DNA_PAIRS.get(random.nextInt(DNA_PAIRS.size())));
+            String currentPair = dna.get(i);
+            if (!currentPair.isEmpty()
+                    && random.nextFloat() < Mth.lerp(random.nextFloat(), minChance, maxChance)) {
+                int nextPair = random.nextInt(DNA_PAIRS.size() - 1);
+                int currentIndex = DNA_PAIRS.indexOf(currentPair);
+                if (nextPair >= currentIndex) nextPair++;
+                dna.set(i, DNA_PAIRS.get(nextPair));
             }
         }
         saveDnaPairs(stack, dna);
@@ -114,9 +122,15 @@ public class DNAUtil {
         CompoundTag root = stack.getTag();
         if (root == null || !root.contains(NBT_FORM_DNA_PAIRS, Tag.TAG_COMPOUND)) return;
         CompoundTag dna = root.getCompound(NBT_FORM_DNA_PAIRS);
+        boolean hasDna = false;
         for (int i = 0; i < DNA_SLOT_COUNT; i++) {
-            if (!dna.getString(DNA_KEY_PREFIX + i).isEmpty()) return;
+            String key = DNA_KEY_PREFIX + i;
+            String pair = dna.contains(key, Tag.TAG_STRING) ? dna.getString(key) : "";
+            pair = getValidDnaPair(pair);
+            dna.putString(key, pair);
+            hasDna |= !pair.isEmpty();
         }
+        if (hasDna) return;
         root.remove(NBT_FORM_DNA_PAIRS);
         if (root.isEmpty()) stack.setTag(null);
     }
@@ -154,7 +168,7 @@ public class DNAUtil {
         for (int i = 0; i < DNA_SLOT_COUNT; i++) {
             String key = DNA_KEY_PREFIX + i;
             if (dna.contains(key, Tag.TAG_STRING))
-                result.set(i, dna.getString(key));
+                result.set(i, getValidDnaPair(dna.getString(key)));
         }
         return result;
     }
@@ -169,10 +183,10 @@ public class DNAUtil {
         boolean any = false;
         for (int i = 0; i < DNA_SLOT_COUNT; i++) {
             String key = DNA_KEY_PREFIX + i;
-            if (!dna.contains(key, Tag.TAG_STRING)) {
-                dna.putString(key, "");
-            }
-            if (!dna.getString(key).isEmpty()) any = true;
+            String pair = dna.contains(key, Tag.TAG_STRING) ? dna.getString(key) : "";
+            pair = getValidDnaPair(pair);
+            dna.putString(key, pair);
+            if (!pair.isEmpty()) any = true;
         }
         if (!any) {
             root.remove(NBT_FORM_DNA_PAIRS);
@@ -182,7 +196,7 @@ public class DNAUtil {
 
     public static String getVariantId(ItemStack stack) {
         CompoundTag tag = stack.getTag();
-        if (tag == null || !tag.contains(NBT_FORM_VARIANT)) return null;
+        if (tag == null || !tag.contains(NBT_FORM_VARIANT, Tag.TAG_STRING)) return null;
         String v = tag.getString(NBT_FORM_VARIANT);
         return v.isEmpty() ? null : v;
     }
@@ -198,40 +212,31 @@ public class DNAUtil {
     }
 
     public static void setVariantTest(ItemStack stack,RandomSource random) {
-        CompoundTag tag = stack.getOrCreateTag();
-        try {
-            var variants = ChangedRegistry.TRANSFUR_VARIANT.get()
-                    .getValues().stream()
-                    .filter(v -> !v.getFormId().equals(ResourceLocation.tryParse("changed:form_special")))
-                    .filter(v -> !v.is(ChangedTags.TransfurVariants.TEMPORARY_ONLY))
-                    .sorted(Comparator.comparing(v -> v.getFormId().toString()))
-                    .toList();
-                String variantId = variants.get(random.nextInt(0,variants.size()-1)).getFormId().toString();
-                tag.putString(NBT_FORM_VARIANT, variantId);
-        } catch (Exception ignored) {}
+        var variants = ChangedRegistry.TRANSFUR_VARIANT.get()
+                .getValues().stream()
+                .filter(v -> !v.getFormId().equals(ResourceLocation.tryParse("changed:form_special")))
+                .filter(v -> !v.is(ChangedTags.TransfurVariants.TEMPORARY_ONLY))
+                .sorted(Comparator.comparing(v -> v.getFormId().toString()))
+                .toList();
+        if (!variants.isEmpty()) {
+            setVariant(stack, variants.get(random.nextInt(variants.size())).getFormId().toString());
+        }
     }
     public static boolean hasVariant(ItemStack stack) {
         return getVariantId(stack) != null;
     }
 
     public static boolean hasDnaPairs(ItemStack stack) {
-        CompoundTag root = stack.getTag();
-        if (root == null) return false;
-        if (!root.contains(NBT_FORM_DNA_PAIRS, Tag.TAG_COMPOUND)) return false;
-        CompoundTag dna = root.getCompound(NBT_FORM_DNA_PAIRS);
-
-        int filledCount = 0;
-        for (int i = 0; i < DNA_SLOT_COUNT; i++) {
-            String key = DNA_KEY_PREFIX + i;
-            if (dna.contains(key, Tag.TAG_STRING) && !dna.getString(key).isEmpty()) {
-                filledCount++;
-            }
-        }
-        return filledCount >= 1;
+        return loadDnaPairs(stack).stream().anyMatch(pair -> !pair.isEmpty());
     }
 
     public static void fastCleanData(ItemStack stack){
         setVariant(stack,"");
         cleanEmptyDna(stack);
     }
+
+    private static String getValidDnaPair(String pair) {
+        return DNA_PAIRS.contains(pair) ? pair : "";
+    }
+
 }

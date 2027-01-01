@@ -85,8 +85,7 @@ public class AbilityLatexVariantTagsProvider implements DataProvider {
                 ChangedCreatureModTransfurVariants.LATEX_KCAHRA_SHARK,
                 ChangedCreatureModTransfurVariants.LATEX_ENKANG_DRAGON_SHARK,
                 ChangedCreatureModTransfurVariants.LATEX_QIAN_GUI_SHARK,
-                ChangedCreatureModTransfurVariants.LATEX_LUOLONG_DRAGON_SHARK,
-                ChangedCreatureModTransfurVariants.EMBER_PROTOGEN_DRAGON
+                ChangedCreatureModTransfurVariants.LATEX_LUOLONG_DRAGON_SHARK
         );
 
         // 有翼（背部）

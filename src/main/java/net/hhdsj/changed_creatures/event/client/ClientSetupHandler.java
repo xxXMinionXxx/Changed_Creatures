@@ -5,6 +5,7 @@ import net.hhdsj.changed_creatures.block.ColoredBlockEntity;
 import net.hhdsj.changed_creatures.init.ChangedCreatureModBlocks;
 import net.hhdsj.changed_creatures.init.ChangedCreatureModItems;
 import net.hhdsj.changed_creatures.util.ColorUtil;
+import net.hhdsj.changed_creatures.util.DNAUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.api.distmarker.Dist;
@@ -42,17 +43,10 @@ public class ClientSetupHandler {
                 return 0xFFFFFFFF;
             }
             if (tintIndex == 1) {
-                CompoundTag tag = stack.getTag();
-                if (tag != null) {
-                    String variantId = tag.getString("form_variant");
-                    if (!variantId.isEmpty()) {
-                        int color = ColorUtil.getChangedModColor(variantId);
-                        if (color != -1) {
-                            return color;
-                        }
-                    }
-                }
-                return 0x00FFFFFF;
+                String variantId = DNAUtil.getVariantId(stack);
+                if (variantId == null) return 0x00FFFFFF;
+                int color = ColorUtil.getChangedModColor(variantId);
+                return color == -1 ? 0x00FFFFFF : color;
             }
             return 0xFFFFFFFF;
         }, ChangedCreatureModItems.LATEX_BASE_ITEM.get());

@@ -13,7 +13,7 @@ public class ArmWingFallflyAnimator<T extends ChangedEntity, M extends AdvancedH
     }
 
     public HumanoidAnimator.AnimateStage preferredStage() {
-        return HumanoidAnimator.AnimateStage.CREATIVE_FLY;
+        return HumanoidAnimator.AnimateStage.FALL_FLY;
     }
 
     public void setupAnim(@NotNull T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {

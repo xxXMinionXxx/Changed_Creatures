@@ -128,6 +128,7 @@ public class PlayerEntityDataHandler {
                     .getValue(ResourceLocation.tryParse(variantId));
             if (variant == null) return;
 
+            EntityDataHelper.setDnasAndSync(livingEntity, DNAUtil.loadDnaPairs(item));
             ProcessTransfur.transfur(livingEntity, target.level(), variant, true,
                     TransfurContext.hazard(TransfurCause.DEFAULT));
 

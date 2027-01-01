@@ -170,6 +170,7 @@ public class LatexFilledAllMugItem extends FilledMug {
             CompoundTag beTag = tag.getCompound("BlockEntityTag");
             beTag.putString("TransfurVariantId", variantId);
             tag.put("BlockEntityTag", beTag);
+            DNAUtil.saveDnaPairs(filledMug, EntityDataHelper.getDnas(target));
 
             // 消耗1个手中的空杯子
             stack.shrink(1);
